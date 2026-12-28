@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yousef Elsayed — Data Analyst</title>
+<meta name="description" content="Data analyst in Cairo. Excel, SQL, Power BI, Python. Star-schema modelling, dashboards people act on." />
+<style>
+  :root{
+    --bg:#070b12; --bg2:#0b1220; --card:#0f1726; --line:#1c2740;
+    --fg:#e9eef7; --muted:#8fa0bd; --accent:#4ade80; --accent2:#38bdf8; --accent3:#fbbf24;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60vw 60vw at 12% -10%, rgba(74,222,128,.14), transparent 60%),
+      radial-gradient(50vw 50vw at 92% 8%, rgba(56,189,248,.13), transparent 60%),
+      radial-gradient(45vw 45vw at 50% 110%, rgba(251,191,36,.08), transparent 60%);
+  }
+  header{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(7,11,18,.72);border-bottom:1px solid rgba(28,39,64,.7);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  nav .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  nav .links a{transition:color .2s}
+  nav .links a:hover{color:var(--fg)}
+  @media(max-width:720px){nav .links{display:none}}
+
+  /* hero */
+  .hero{position:relative;z-index:1;padding:96px 0 64px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);
+    border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08);
+    padding:6px 12px;border-radius:999px;margin-bottom:26px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 12px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:0 0 20px;letter-spacing:-.03em}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 60%,var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:660px;margin:0 0 34px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+  .btn{
+    padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);
+    transition:transform .18s ease,background .2s,border-color .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(100deg,var(--accent),#22c55e);color:#04120a;border-color:transparent}
+  .btn.ghost{background:rgba(255,255,255,.02)}
+  .btn.ghost:hover{border-color:var(--accent2)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--fg)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{position:relative;z-index:1;padding:72px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);margin:0;letter-spacing:-.02em}
+  .sec-head em{color:var(--muted);font-style:normal;font-size:14px}
+  .sec-sub{color:var(--muted);max-width:640px;margin:0 0 40px}
+
+  /* reveal */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* project cards */
+  .projects{display:grid;gap:22px}
+  .proj{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;background:var(--card);transition:border-color .25s,transform .25s;
+  }
+  .proj:hover{border-color:rgba(74,222,128,.45);transform:translateY(-3px)}
+  .proj .body{padding:30px}
+  .proj .shot{background:#060a11;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);padding:14px}
+  .proj .shot img{width:100%;height:auto;border-radius:10px;display:block}
+  @media(max-width:860px){.proj{grid-template-columns:1fr}.proj .shot{border-left:0;border-top:1px solid var(--line)}}
+  .tag{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .proj h3{margin:10px 0 10px;font-size:22px;letter-spacing:-.01em}
+  .proj p{margin:0 0 16px;color:var(--muted);font-size:15px}
+  .metrics{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+  .metrics li{font-size:13px;color:var(--muted)}
+  .metrics b{display:block;font-size:17px;color:var(--fg)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;color:#b9c7de;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+  /* timeline */
+  .timeline{border-left:1px solid var(--line);margin-left:8px;padding-left:26px;display:grid;gap:30px}
+  .job{position:relative}
+  .job:before{content:"";position:absolute;left:-33px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .job h4{margin:0 0 4px;font-size:17px}
+  .job .meta{font-size:13px;color:var(--accent2);margin-bottom:8px}
+  .job p{margin:0;color:var(--muted);font-size:15px}
+
+  /* skills */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .skillcard{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+  .skillcard h4{margin:0 0 12px;font-size:15px;color:var(--fg)}
+  .skillcard ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .skillcard li{font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:center}
+  .skillcard li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px 0 72px;margin-top:40px}
+  .contact{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .small{font-size:13px;color:var(--muted)}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#a7b6d0;background:#0d1524;border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">Yousef <span>Elsayed</span></div>
+      <div class="links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow"><span class="dot"></span> Open to junior Data Analyst / BI Analyst roles · Cairo</div>
+    <h1>I turn messy exports into<br><span class="grad">decisions people can defend.</span></h1>
+    <p class="lede">
+      Computer Science student at MUST, graduating 2027. I build the boring part first — the data model,
+      the quality checks, the definitions — so the dashboard on top of it can be trusted.
+      Excel, SQL, Python, Power BI.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="mailto:yoyoelsayed101@gmail.com">Email me</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="25000" data-suffix="+">0</b><span>orders modelled in a star schema</span></div>
+      <div class="stat"><b data-count="4.76" data-decimals="2" data-prefix="$" data-suffix="B">0</b><span>revenue analysed</span></div>
+      <div class="stat"><b data-count="3.37" data-decimals="2">0</b><span>GPA · top 10 of class</span></div>
+      <div class="stat"><b data-count="5" data-suffix="+">0</b><span>end-to-end projects</span></div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><em>data modelling · analysis · dashboards</em></div>
+    <p class="sec-sub">Four projects, each built end to end: raw file → cleaned model → analysis → something a manager could act on.</p>
+
+    <div class="projects">
+      <article class="proj reveal">
+        <div class="body">
+          <div class="tag">Flagship · Data modelling</div>
+          <h3>Supply Chain Performance &amp; Fulfillment</h3>
+          <p>A flat, contradictory order export became a star schema: one fact table at order-line grain and four dimensions. The fact table carries a quality layer — KPI inclusion, negative quantities, missing shipping cost, impossible date sequences, conflicting duplicates — so bad rows are explained instead of silently dropped.</p>
+          <ul class="metrics">
+            <li><b>25,000</b>orders</li>
+            <li><b>33.3%</b>margin</li>
+            <li><b>96%</b>fulfillment</li>
+            <li><b>6</b>quality flags</li>
+          </ul>
+          <div class="chips"><span class="chip">Excel</span><span class="chip">Star schema</span><span class="chip">SQL</span><span class="chip">Pivot dashboard</span></div>
+        </div>
+        <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy"></div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="body">
+          <div class="tag">Analysis · Python</div>
+          <h3>Carrefour Retail Sales — cleaning &amp; EDA</h3>
+          <p>Egyptian retail transactions with missing values, duplicated rows and negative prices. Every cleaning decision is written down, including the one that matters: negatives on normal sales are errors, negatives on returns are real. Then the questions a category manager actually asks.</p>
+          <ul class="metrics">
+            <li><b>7</b>charts</li>
+            <li><b>2</b>cleaning rules</li>
+            <li><b>3</b>categories = most revenue</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
+        </div>
+        <div class="shot"><img src="assets/carrefour.png" alt="Carrefour category sales chart" loading="lazy"></div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="body">
+          <div class="tag">Dashboard · Excel</div>
+          <h3>Superstore Profitability</h3>
+          <p>Sales were growing while profit stayed flat. The cause was discount: above 20% the business pays to sell. Two sub-categories carry almost all the loss, and one region runs on half the margin of the rest.</p>
+          <ul class="metrics">
+            <li><b>12.5%</b>margin</li>
+            <li><b>1,871</b>loss-making lines</li>
+            <li><b>−24.8%</b>margin at 31–50% discount</li>
+          </ul>
+          <div class="chips"><span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">Python</span></div>
+        </div>
+        <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy"></div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="body">
+          <div class="tag">Database design · SQL</div>
+          <h3>Hospital &amp; Company schemas</h3>
+          <p>Seven-table hospital model with composite keys, a circular dependency resolved in the right order, and a filtered unique index for the ward supervisor. Plus a company schema and a set of BikeStores queries covering correlated subqueries and aggregate filters.</p>
+          <ul class="metrics">
+            <li><b>7</b>tables</li>
+            <li><b>10</b>written queries</li>
+            <li><b>1</b>ERD</li>
+          </ul>
+          <div class="chips"><span class="chip">SQL Server</span><span class="chip">ERD</span><span class="chip">Constraints</span></div>
+        </div>
+        <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="job reveal">
+        <h4>CIB Summer Internship — Commercial International Bank</h4>
+        <div class="meta">Summer 2025 · 3 weeks · online</div>
+        <p>Business, data science and business communication track: banking workflows, data-driven decision scenarios, and presenting findings to a non-technical audience.</p>
+      </div>
+      <div class="job reveal">
+        <h4>Egyptian Museum website — IEEE student activity</h4>
+        <div class="meta">Front-end project</div>
+        <p>Responsive site built with HTML, CSS, JavaScript and Bootstrap, with a focus on interface quality and usability.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <div class="sec-head"><h2>Toolkit</h2><em>what I reach for</em></div>
+    <div class="grid3">
+      <div class="skillcard reveal">
+        <h4>Data</h4>
+        <ul><li>Excel (Power Query, pivots, dashboards)</li><li>SQL (joins, CTEs, window functions)</li><li>Python (pandas, NumPy, matplotlib)</li><li>Power BI</li><li>Data cleaning &amp; quality checks</li></ul>
+      </div>
+      <div class="skillcard reveal">
+        <h4>Modelling</h4>
+        <ul><li>Star schema &amp; dimensional design</li><li>ERD &amp; relational constraints</li><li>KPI definition</li><li>Machine learning basics (Random Forest, regression)</li></ul>
+      </div>
+      <div class="skillcard reveal">
+        <h4>Engineering</h4>
+        <ul><li>Git &amp; GitHub</li><li>SQL Server</li><li>HTML, CSS, JavaScript, React, Bootstrap</li><li>Figma, UI/UX</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="sec-head"><h2>Let's talk</h2></div>
+      <p class="sec-sub">I am looking for a junior Data Analyst or BI Analyst role in Cairo, on a team I can learn from.</p>
+      <div class="contact">
+        <a class="btn primary" href="mailto:yoyoelsayed101@gmail.com">yoyoelsayed101@gmail.com</a>
+        <a class="btn ghost" href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">github.com/Uosiphsayed</a>
+        <a class="btn ghost" href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener">kaggle.com/jookks101</a>
+      </div>
+      <p class="small" style="margin-top:34px">Built with plain HTML, CSS and a little JavaScript. <span class="kbd">MUST</span> · Computer Science · 2027</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // scroll reveal
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated counters
+  const fmt = (v,d)=> v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target, target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.decimals||'0',10);
+      const pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+      const dur=1100, t0=performance.now();
+      const tick=(t)=>{
+        const p=Math.min((t-t0)/dur,1), eased=1-Math.pow(1-p,3);
+        el.textContent = pre + fmt(target*eased, dec) + suf;
+        if(p<1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      cio.unobserve(el);
+    });
+  },{threshold:.6});
+  counters.forEach(c=>cio.observe(c));
+
+  // safety: never leave content hidden
+  setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));},1200);
+
+  // subtle parallax on the hero glow
+  document.addEventListener('mousemove',(e)=>{
+    const x=(e.clientX/window.innerWidth-0.5)*18, y=(e.clientY/window.innerHeight-0.5)*18;
+    document.querySelector('.glow').style.transform=`translate(${x}px,${y}px)`;
+  });
+</script>
+</body>
+</html>
