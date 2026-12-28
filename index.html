@@ -355,12 +355,12 @@
           <div class="body">
             <div class="tag">Analysis · Python</div>
             <h3><a href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">Carrefour Retail Sales — cleaning &amp; EDA</a></h3>
-            <p>Egyptian retail transactions with missing values, duplicated rows and negative prices. Every cleaning decision is written down, including the one that matters: negatives on normal sales are errors, negatives on returns are real. Then the questions a category manager actually asks.</p>
-            <ul class="metrics"><li><b>7</b>charts</li><li><b>2</b>cleaning rules</li><li><b>3</b>categories = most revenue</li></ul>
+            <p>Egyptian retail transactions with missing values, placeholder sentinels and negative prices. A naive sum of the export reports 826.8M EGP of revenue; after validation it is 43.2M. Every cleaning rule is written down, including the one that matters: placeholder values are excluded, never imputed. Then the questions a category manager actually asks.</p>
+            <ul class="metrics"><li><b>19×</b>revenue overstated before cleaning</li><li><b>94.2%</b>of revenue from electronics</li><li><b>7</b>charts</li></ul>
             <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo →</a>
             <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
           </div>
-          <div class="shot"><img src="assets/carrefour.png" alt="Carrefour category sales chart" loading="lazy"></div>
+          <div class="shot"><img src="assets/carrefour.png" alt="Carrefour revenue and units by category chart" loading="lazy"></div>
         </article>
 
         <article class="proj" data-card>
