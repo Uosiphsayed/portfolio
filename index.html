@@ -94,6 +94,9 @@
   .metrics{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
   .metrics li{font-size:13px;color:var(--muted)}
   .metrics b{display:block;font-size:17px;color:var(--fg)}
+  .repolink{display:inline-block;font-size:13.5px;color:var(--accent);margin:0 0 14px;font-weight:600;letter-spacing:.01em}
+  .repolink:hover{text-decoration:underline}
+  .proj h3 a:hover{color:var(--accent)}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{font-size:12px;color:#b9c7de;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
 
@@ -167,7 +170,7 @@
       <article class="proj reveal">
         <div class="body">
           <div class="tag">Flagship · Data modelling</div>
-          <h3>Supply Chain Performance &amp; Fulfillment</h3>
+          <h3><a href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">Supply Chain Performance &amp; Fulfillment</a></h3>
           <p>A flat, contradictory order export became a star schema: one fact table at order-line grain and four dimensions. The fact table carries a quality layer — KPI inclusion, negative quantities, missing shipping cost, impossible date sequences, conflicting duplicates — so bad rows are explained instead of silently dropped.</p>
           <ul class="metrics">
             <li><b>25,000</b>orders</li>
@@ -175,6 +178,7 @@
             <li><b>96%</b>fulfillment</li>
             <li><b>6</b>quality flags</li>
           </ul>
+          <a class="repolink" href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">View the repo →</a>
           <div class="chips"><span class="chip">Excel</span><span class="chip">Star schema</span><span class="chip">SQL</span><span class="chip">Pivot dashboard</span></div>
         </div>
         <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy"></div>
@@ -183,13 +187,14 @@
       <article class="proj reveal">
         <div class="body">
           <div class="tag">Analysis · Python</div>
-          <h3>Carrefour Retail Sales — cleaning &amp; EDA</h3>
+          <h3><a href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">Carrefour Retail Sales — cleaning &amp; EDA</a></h3>
           <p>Egyptian retail transactions with missing values, duplicated rows and negative prices. Every cleaning decision is written down, including the one that matters: negatives on normal sales are errors, negatives on returns are real. Then the questions a category manager actually asks.</p>
           <ul class="metrics">
             <li><b>7</b>charts</li>
             <li><b>2</b>cleaning rules</li>
             <li><b>3</b>categories = most revenue</li>
           </ul>
+          <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo →</a>
           <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
         </div>
         <div class="shot"><img src="assets/carrefour.png" alt="Carrefour category sales chart" loading="lazy"></div>
@@ -198,13 +203,14 @@
       <article class="proj reveal">
         <div class="body">
           <div class="tag">Dashboard · Excel</div>
-          <h3>Superstore Profitability</h3>
+          <h3><a href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">Superstore Profitability</a></h3>
           <p>Sales were growing while profit stayed flat. The cause was discount: above 20% the business pays to sell. Two sub-categories carry almost all the loss, and one region runs on half the margin of the rest.</p>
           <ul class="metrics">
             <li><b>12.5%</b>margin</li>
             <li><b>1,871</b>loss-making lines</li>
             <li><b>−24.8%</b>margin at 31–50% discount</li>
           </ul>
+          <a class="repolink" href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">View the repo →</a>
           <div class="chips"><span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">Python</span></div>
         </div>
         <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy"></div>
@@ -213,13 +219,14 @@
       <article class="proj reveal">
         <div class="body">
           <div class="tag">Database design · SQL</div>
-          <h3>Hospital &amp; Company schemas</h3>
+          <h3><a href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">Hospital &amp; Company schemas</a></h3>
           <p>Seven-table hospital model with composite keys, a circular dependency resolved in the right order, and a filtered unique index for the ward supervisor. Plus a company schema and a set of BikeStores queries covering correlated subqueries and aggregate filters.</p>
           <ul class="metrics">
             <li><b>7</b>tables</li>
             <li><b>10</b>written queries</li>
             <li><b>1</b>ERD</li>
           </ul>
+          <a class="repolink" href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">View the repo →</a>
           <div class="chips"><span class="chip">SQL Server</span><span class="chip">ERD</span><span class="chip">Constraints</span></div>
         </div>
         <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy"></div>
