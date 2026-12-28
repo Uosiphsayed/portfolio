@@ -122,9 +122,21 @@
   .sec-title{font-size:clamp(44px,6.6vw,88px);letter-spacing:-.045em}
   .about-copy p{color:var(--muted);font-size:clamp(15px,1.5vw,17px);max-width:520px}
   .portrait{position:relative;aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#080a07}
-  .portrait canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .portrait .arc{position:absolute;inset:0;pointer-events:none}
-  .portrait .tagline{position:absolute;left:16px;bottom:14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.portrait .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
+    filter:grayscale(1) contrast(1.12) brightness(.95);will-change:transform}
+  .portrait .screen{position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(circle at 1px 1px, rgba(0,0,0,.85) 1.1px, transparent 1.4px);
+    background-size:4px 4px;mix-blend-mode:overlay}
+  .portrait .tint{position:absolute;inset:0;pointer-events:none;background:var(--lime);
+    mix-blend-mode:color;opacity:.22}
+  html[data-theme="light"] .portrait .pimg{filter:grayscale(1) contrast(1.18) brightness(1.02)}
+  html[data-theme="light"] .portrait .screen{opacity:.5}
+  html[data-theme="light"] .portrait .tint{opacity:.16}
+  .portrait .arc{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .portrait:after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;
+    background:linear-gradient(to top, rgba(6,7,5,.88), rgba(6,7,5,0))}
+  html[data-theme="light"] .portrait:after{background:linear-gradient(to top, rgba(245,244,236,.92), rgba(245,244,236,0))}
+  .portrait .tagline{position:absolute;z-index:3;left:16px;bottom:14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- work ---------- */
   .workhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:46px;flex-wrap:wrap}
@@ -395,7 +407,9 @@
           </div>
         </div>
         <div class="portrait" data-portrait>
-          <canvas id="dots" aria-label="Halftone portrait"></canvas>
+          <img class="pimg" id="pimg" src="assets/portrait.jpg" alt="Yousef Elsayed" />
+          <span class="screen" aria-hidden="true"></span>
+          <span class="tint" aria-hidden="true"></span>
           <svg class="arc" viewBox="0 0 400 430" fill="none" aria-hidden="true">
             <path d="M-40 330 C 120 430, 300 400, 430 250" stroke="rgba(201,226,101,.35)" stroke-width="1"/>
             <path d="M-40 360 C 130 470, 320 430, 445 275" stroke="rgba(236,238,228,.10)" stroke-width="1"/>
@@ -551,8 +565,8 @@
       let sw=img.width, sh=img.height, sx=0, sy=0;
       if(sw/sh > targetAR){ sw=sh*targetAR; sx=(img.width-sw)/2; }
       else { sh=sw/targetAR; sy=(img.height-sh)*0.22; }
-      const zoom=1.16;
-      const ccx=sx+sw/2, ccy=sy+sh/2-sh*0.07;
+      const zoom=1.0;
+      const ccx=sx+sw/2, ccy=sy+sh/2;
       sw/=zoom; sh/=zoom;
       sx=Math.max(0,Math.min(img.width-sw,ccx-sw/2));
       sy=Math.max(0,Math.min(img.height-sh,ccy-sh/2));
@@ -587,7 +601,7 @@
     img.src='assets/portrait.jpg';
     return paint;
   }
-  drawDots=buildHalftone();
+  drawDots=null;
 
   /* ---------- theme + language ---------- */
   const root=document.documentElement;
@@ -737,13 +751,13 @@
   ScrollTrigger.create({trigger:'.stats',start:'top 85%',once:true,onEnter:()=>runCounters(document.querySelector('.stats'))});
 
   /* ---------- portrait ---------- */
-  if(drawDots){
-    const st={p:0};
-    gsap.to(st,{p:1,ease:'none',duration:1,
-      scrollTrigger:{trigger:'[data-portrait]',start:'top 88%',end:'bottom 60%',scrub:.6},
-      onUpdate:()=>{portraitProgress=st.p; drawDots(st.p);}});
+  const pimg=document.getElementById('pimg');
+  if(pimg){
+    gsap.fromTo(pimg,{scale:1.14,filter:'grayscale(1) contrast(.4) brightness(1.6)'},
+      {scale:1,filter:'grayscale(1) contrast(1.12) brightness(.95)',duration:1.6,ease:'power3.out',
+       scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',toggleActions:'play none none reverse'}});
     if(!isMobile){
-      gsap.to('[data-portrait] canvas',{yPercent:-6,ease:'none',
+      gsap.to(pimg,{yPercent:-5,ease:'none',
         scrollTrigger:{trigger:'[data-portrait]',start:'top bottom',end:'bottom top',scrub:true}});
     }
   }
