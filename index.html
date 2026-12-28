@@ -95,7 +95,7 @@
   main{position:relative;z-index:1}
   section{position:relative;padding:120px 0}
   .hero{min-height:100svh;display:flex;align-items:center;padding-top:96px}
-  .kicker{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
   .kicker:before{content:"";width:44px;height:1px;background:var(--lime)}
   h1{font-size:clamp(44px,7.2vw,96px);letter-spacing:-.045em}
   .mask{display:block;overflow:hidden}
@@ -191,7 +191,7 @@
   /* ---------- theme switch ---------- */
   html[data-theme="light"]{
     --ink:#f5f4ec; --ink2:#ffffff; --panel:#ffffff; --line:#dbdcc9;
-    --fg:#11130c; --muted:#5b6050; --chip-fg:#4d5245;
+    --fg:#11130c; --muted:#464b3a; --chip-fg:#4d5245;
     --lime:#4d660f; --lime-dim:#6d7d3a;
     --header-bg:rgba(245,244,236,.86);
     --card-grad:linear-gradient(180deg,#ffffff,#f8f7ef);
@@ -231,8 +231,11 @@
     transform:scaleX(0);transform-origin:left;z-index:3;opacity:.9}
   .proj .body,.proj .shot{will-change:transform}
 
+  /* ---------- bidi ---------- */
+  bdi{unicode-bidi:isolate}
   /* ---------- RTL ---------- */
   [dir="rtl"] .sideindex .count{direction:ltr;unicode-bidi:isolate}
+  .sideindex .count{direction:ltr;unicode-bidi:isolate;display:inline-block}
   [dir="rtl"] .metrics{direction:rtl}
   [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
   [dir="rtl"] .sideindex{right:auto;left:26px;align-items:flex-start}
@@ -617,14 +620,14 @@
     ['.scrollcue','انزل <i></i>'],
     ['.kicker','محلل بيانات · القاهرة · متاح لوظائف المبتدئين'],
     ['.hero h1 .mask>span',['أحوّل تصديرات فوضوية','إلى <span class="lime">قرارات</span>','يمكن الدفاع عنها.']],
-    ['.hero .lede','طالب علوم حاسب في جامعة MST، أتخرج في 2027. Excel و SQL و Python و Power BI.'],
+    ['.hero .lede','طالب علوم حاسب في جامعة <bdi>MST</bdi>، أتخرج في <bdi>2027.</bdi> <bdi>Excel</bdi> و <bdi>SQL</bdi> و <bdi>Python</bdi> و <bdi>Power BI</bdi>.'],
     ['.cta a:nth-child(1)','استعرض الأعمال'],
     ['.cta a:nth-child(3)','راسلني'],
     ['#work .sec-title .mask>span','الأعمال'],
     ['#work .workhead p','أربعة مشاريع، كل واحد مبني من البداية للنهاية: ملف خام ← نموذج نظيف ← تحليل ← شيء يقدر المدير يتصرف بناءً عليه.'],
     ['#about .sec-title .mask>span','نبذة'],
     ['.script',['أهلاً!','خلّينا نتكلم']],
-    ['.about-copy p','أبدأ بالجزء الممل أولاً — نموذج البيانات، وفحوص الجودة، والتعريفات — حتى يكون الداشبورد المبني فوقه جديراً بالثقة. شغلي في نقطة التقاء هندسة البرمجيات بالتحليل: مخططات، وSQL، وخطوط بيانات، وبعدها الرسم الذي يُتخذ عليه القرار.'],
+    ['.about-copy p','أبدأ بالجزء الممل أولاً — نموذج البيانات، وفحوص الجودة، والتعريفات — حتى يكون الداشبورد المبني فوقه جديراً بالثقة. شغلي في نقطة التقاء هندسة البرمجيات بالتحليل: مخططات، و <bdi>SQL</bdi>، وخطوط بيانات، وبعدها الرسم الذي يُتخذ عليه القرار.'],
     ['.stats .stat span',['طلب داخل نموذج نجمي','إيرادات جرى تحليلها','المعدل التراكمي · من العشرة الأوائل','مشاريع من البداية للنهاية']],
     ['.stack .proj:nth-child(1) .tag','المشروع الرئيسي · نمذجة بيانات'],
     ['.stack .proj:nth-child(1) h3 a','أداء سلسلة التوريد والتنفيذ'],
@@ -632,40 +635,40 @@
     ['.stack .proj:nth-child(1) .metrics li',['<b>25,000</b>طلب','<b>33.3%</b>هامش','<b>96%</b>تنفيذ','<b>6</b>علامات جودة']],
     ['.stack .proj:nth-child(1) .repolink','افتح المستودع ←'],
     ['.stack .proj:nth-child(1) .chip',['Excel','نموذج نجمي','SQL','داشبورد محوري']],
-    ['.stack .proj:nth-child(2) .tag','تحليل · Python'],
+    ['.stack .proj:nth-child(2) .tag','تحليل · <bdi>Python</bdi>'],
     ['.stack .proj:nth-child(2) h3 a','مبيعات كارفور — تنظيف وتحليل استكشافي'],
     ['.stack .proj:nth-child(2) p','معاملات تجزئة مصرية فيها قيم ناقصة وصفوف مكررة وأسعار سالبة. كل قرار تنظيف مكتوب، بما فيه القرار المهم: السالب في البيع العادي خطأ، والسالب في المرتجع حقيقي. وبعدها الأسئلة التي يسألها مدير الفئة فعلاً.'],
     ['.stack .proj:nth-child(2) .metrics li',['<b>7</b>رسوم بيانية','<b>2</b>قاعدتا تنظيف','<b>3</b>فئات = أعلى إيراد']],
     ['.stack .proj:nth-child(2) .repolink','افتح المستودع ←'],
     ['.stack .proj:nth-child(2) .chip',['Python','pandas','matplotlib','تنظيف بيانات']],
-    ['.stack .proj:nth-child(3) .tag','داشبورد · Excel'],
+    ['.stack .proj:nth-child(3) .tag','داشبورد · <bdi>Excel</bdi>'],
     ['.stack .proj:nth-child(3) h3 a','ربحية سوبرستور'],
     ['.stack .proj:nth-child(3) p','المبيعات كانت تنمو والربح ثابت. السبب كان الخصم: فوق 20% الشركة تدفع لكي تبيع. فئتان فرعيتان تحملان معظم الخسارة، ومنطقة واحدة تعمل بنصف هامش الباقي.'],
-    ['.stack .proj:nth-child(3) .metrics li',['<b>12.5%</b>هامش','<b>1,871</b>بند خاسر','<b>−24.8%</b>الهامش عند خصم 31–50%']],
+    ['.stack .proj:nth-child(3) .metrics li',['<b>12.5%</b>هامش','<b>1,871</b>بند خاسر','<b><bdi>−24.8%</bdi></b>الهامش عند خصم <bdi>31–50%</bdi>']],
     ['.stack .proj:nth-child(3) .repolink','افتح المستودع ←'],
     ['.stack .proj:nth-child(3) .chip',['Excel','جداول محورية','Python']],
-    ['.stack .proj:nth-child(4) .tag','تصميم قواعد بيانات · SQL'],
+    ['.stack .proj:nth-child(4) .tag','تصميم قواعد بيانات · <bdi>SQL</bdi>'],
     ['.stack .proj:nth-child(4) h3 a','مخططات مستشفى وشركة'],
-    ['.stack .proj:nth-child(4) p','نموذج مستشفى من سبعة جداول بمفاتيح مركبة، واعتماد دائري حُلّ بالترتيب الصحيح، وفهرس فريد مقيّد لمشرف العنبر. بالإضافة إلى مخطط شركة ومجموعة استعلامات BikeStores تغطي الاستعلامات الفرعية المترابطة وفلاتر التجميع.'],
-    ['.stack .proj:nth-child(4) .metrics li',['<b>7</b>جداول','<b>10</b>استعلامات مكتوبة','<b>1</b>مخطط ERD']],
+    ['.stack .proj:nth-child(4) p','نموذج مستشفى من سبعة جداول بمفاتيح مركبة، واعتماد دائري حُلّ بالترتيب الصحيح، وفهرس فريد مقيّد لمشرف العنبر. بالإضافة إلى مخطط شركة ومجموعة استعلامات <bdi>BikeStores</bdi> تغطي الاستعلامات الفرعية المترابطة وفلاتر التجميع.'],
+    ['.stack .proj:nth-child(4) .metrics li',['<b>7</b>جداول','<b>10</b>استعلامات مكتوبة','<b>1</b>مخطط <bdi>ERD</bdi>']],
     ['.stack .proj:nth-child(4) .repolink','افتح المستودع ←'],
-    ['.stack .proj:nth-child(4) .chip',['SQL Server','ERD','قيود']],
+    ['.stack .proj:nth-child(4) .chip',['<bdi>SQL Server</bdi>','<bdi>ERD</bdi>','قيود']],
     ['#experience .sec-title .mask>span','الخبرة'],
     ['.job:nth-of-type(1) h4','تدريب صيفي في CIB — البنك التجاري الدولي'],
     ['.job:nth-of-type(1) .meta','صيف 2025 · 3 أسابيع · أونلاين'],
     ['.job:nth-of-type(1) p','مسار الأعمال وعلوم البيانات والتواصل: إجراءات العمل المصرفي، وسيناريوهات قرار مبنية على البيانات، وعرض النتائج على جمهور غير تقني.'],
     ['.job:nth-of-type(2) h4','موقع المتحف المصري — نشاط طلابي في IEEE'],
     ['.job:nth-of-type(2) .meta','مشروع واجهات أمامية'],
-    ['.job:nth-of-type(2) p','موقع متجاوب بـ HTML و CSS و JavaScript و Bootstrap، بتركيز على جودة الواجهة وسهولة الاستخدام.'],
+    ['.job:nth-of-type(2) p','موقع متجاوب بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و <bdi>Bootstrap</bdi>، بتركيز على جودة الواجهة وسهولة الاستخدام.'],
     ['#skills .sec-title .mask>span','الأدوات'],
     ['.skillcard:nth-child(1) h4','بيانات'],
-    ['.skillcard:nth-child(1) li',['Excel (Power Query، جداول محورية، داشبوردات)','SQL (ربط، CTEs، دوال نافذة)','Python (pandas، NumPy، matplotlib)','Power BI','تنظيف البيانات وفحوص الجودة']],
+    ['.skillcard:nth-child(1) li',['<bdi>Excel</bdi> (<bdi>Power Query</bdi>، جداول محورية، داشبوردات)','<bdi>SQL</bdi> (ربط، <bdi>CTEs</bdi>، دوال نافذة)','<bdi>Python</bdi> (<bdi>pandas</bdi>، <bdi>NumPy</bdi>، <bdi>matplotlib</bdi>)','<bdi>Power BI</bdi>','تنظيف البيانات وفحوص الجودة']],
     ['.skillcard:nth-child(2) h4','نمذجة'],
-    ['.skillcard:nth-child(2) li',['نموذج نجمي وتصميم أبعاد','مخطط ERD وقيود علائقية','تعريف مؤشرات الأداء','أساسيات تعلم الآلة (Random Forest، انحدار)']],
+    ['.skillcard:nth-child(2) li',['نموذج نجمي وتصميم أبعاد','مخطط ERD وقيود علائقية','تعريف مؤشرات الأداء','أساسيات تعلم الآلة (<bdi>Random Forest</bdi>، انحدار)']],
     ['.skillcard:nth-child(3) h4','هندسة'],
-    ['.skillcard:nth-child(3) li',['Git و GitHub','SQL Server','HTML و CSS و JavaScript و React و Bootstrap','Figma و UI/UX']],
+    ['.skillcard:nth-child(3) li',['<bdi>Git</bdi> و <bdi>GitHub</bdi>','<bdi>SQL Server</bdi>','<bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و <bdi>React</bdi> و <bdi>Bootstrap</bdi>','<bdi>Figma</bdi> و <bdi>UI/UX</bdi>']],
     ['.big .mask>span',['أبحث عن وظيفة <span class="lime">محلل بيانات مبتدئ</span>','أو محلل ذكاء أعمال في القاهرة.']],
-    ['.foot span',['يوسف السيد · MUST · علوم حاسب · 2027','مبني بـ HTML و CSS و JavaScript.']]
+    ['.foot span',['يوسف السيد · <bdi>MUST</bdi> · علوم حاسب · <bdi>2027</bdi>','مبني بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript.</bdi>']]
   ];
 
   function applyLang(lang){
