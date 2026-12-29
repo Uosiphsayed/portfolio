@@ -191,6 +191,8 @@
   .hero .lede{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:540px;margin:30px 0 34px}
   .cta{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;
+  .btn svg{width:14px;height:14px;flex:0 0 auto;opacity:.8}
+  .btn:hover svg{opacity:1}
     border:1px solid var(--line);transition:transform .4s var(--ease),background .3s,border-color .3s,color .3s;will-change:transform}
   .btn.solid{background:var(--lime);color:#0a0c07;border-color:var(--lime)}
   .btn.solid:hover{transform:translateY(-2px)}
@@ -262,13 +264,23 @@
   .job p{margin:0;color:var(--muted);font-size:15px;max-width:640px}
 
   /* ---------- skills ---------- */
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10px}
-  @media(max-width:900px){.grid3{grid-template-columns:1fr}}
-  .skillcard{background:var(--ink2);padding:28px 24px}
-  .skillcard h4{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim);margin:0 0 16px;font-weight:700}
-  .skillcard ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-  .skillcard li{font-size:14.5px;color:var(--muted);display:flex;gap:10px}
-  .skillcard li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);margin-top:9px;flex:0 0 auto}
+  .skillgroups{display:grid;gap:32px;margin-top:6px}
+  .sg-title{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim);margin:0 0 13px;font-weight:700}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;aspect-ratio:1/1;
+    background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;
+    transition:border-color .3s,background .3s}
+  .tile img{width:26px;height:26px;display:block;filter:saturate(.9) brightness(.97);opacity:.94;
+    transition:filter .3s,opacity .3s}
+  .tile span{font-size:10.5px;line-height:1.25;color:var(--muted);letter-spacing:.02em}
+  .tile em{font-style:normal;font-size:9px;letter-spacing:.04em;color:var(--muted);opacity:.72;display:block;margin-top:2px}
+  .tile:hover{border-color:rgba(201,226,101,.42);background:#16202f}
+  .tile:hover img{filter:none;opacity:1}
+  .tile.concept::before{content:"";width:16px;height:1px;background:var(--lime);opacity:.65}
+  .tile.concept span{font-size:11.5px;color:var(--fg)}
+  html[data-theme="light"] .tile{background:#fff}
+  html[data-theme="light"] .tile:hover{background:#fbfbf4}
+  @media(max-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile img{width:23px;height:23px}}
 
   /* ---------- contact ---------- */
   footer{position:relative;z-index:1;padding:140px 0 120px;border-top:1px solid var(--line)}
@@ -374,6 +386,7 @@
     <a href="https://www.linkedin.com/in/youssef-elsayed-498b83369" target="_blank" rel="noopener">LinkedIn <span>&#8592;</span></a>
     <a href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">GitHub <span>&#8592;</span></a>
     <a href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener">Kaggle <span>&#8592;</span></a>
+    <a href="https://www.instagram.com/joe_1___1" target="_blank" rel="noopener">Instagram <span>&#8592;</span></a>
   </div>
   </div>
   <div class="bar"><i></i></div>
@@ -618,30 +631,60 @@
     <div class="wrap">
       <div class="script" data-fade>Day to day</div>
       <h2 class="sec-title" style="margin-bottom:44px"><span class="mask"><span data-line>Skills<span class="lime">.</span></span></span></h2>
-      <div class="grid3">
-        <div class="skillcard" data-fade>
-          <h4>Programming</h4>
-          <ul><li>Python</li><li>SQL</li><li>C++</li></ul>
+      <div class="skillgroups">
+        <div class="skillgroup">
+          <h3 class="sg-title">Programming</h3>
+          <div class="tiles">
+            <div class="tile"><img src="assets/logos/python.svg" alt="" loading="lazy" width="26" height="26"><span>Python</span></div>
+            <div class="tile concept"><span>SQL</span></div>
+            <div class="tile"><img src="assets/logos/cplusplus.svg" alt="" loading="lazy" width="26" height="26"><span>C++</span></div>
+          </div>
         </div>
-        <div class="skillcard" data-fade>
-          <h4>Data Analysis</h4>
-          <ul><li>Pandas</li><li>NumPy</li><li>Excel</li><li>Power Query</li><li>Pivot Tables</li></ul>
+        <div class="skillgroup">
+          <h3 class="sg-title">Data Analysis</h3>
+          <div class="tiles">
+            <div class="tile"><img src="assets/logos/pandas.svg" alt="" loading="lazy" width="26" height="26"><span>Pandas</span></div>
+            <div class="tile"><img src="assets/logos/numpy.svg" alt="" loading="lazy" width="26" height="26"><span>NumPy</span></div>
+            <div class="tile"><img src="assets/logos/excel.svg" alt="" loading="lazy" width="26" height="26"><span>Excel</span></div>
+            <div class="tile concept"><span>Power Query</span></div>
+            <div class="tile concept"><span>Pivot Tables</span></div>
+          </div>
         </div>
-        <div class="skillcard" data-fade>
-          <h4>Visualization</h4>
-          <ul><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
+        <div class="skillgroup">
+          <h3 class="sg-title">Visualization</h3>
+          <div class="tiles">
+            <div class="tile"><img src="assets/logos/powerbi.svg" alt="" loading="lazy" width="26" height="26"><span>Power BI</span></div>
+            <div class="tile"><img src="assets/logos/tableau.svg" alt="" loading="lazy" width="26" height="26"><span>Tableau</span></div>
+            <div class="tile"><img src="assets/logos/matplotlib.svg" alt="" loading="lazy" width="26" height="26"><span>Matplotlib</span></div>
+            <div class="tile"><img src="assets/logos/seaborn.svg" alt="" loading="lazy" width="26" height="26"><span>Seaborn</span></div>
+            <div class="tile"><img src="assets/logos/streamlit.svg" alt="" loading="lazy" width="26" height="26"><span>Streamlit</span></div>
+          </div>
         </div>
-        <div class="skillcard" data-fade>
-          <h4>Machine Learning</h4>
-          <ul><li>Scikit-learn</li><li>Regression</li><li>Classification</li><li>Clustering</li></ul>
+        <div class="skillgroup">
+          <h3 class="sg-title">Machine Learning</h3>
+          <div class="tiles">
+            <div class="tile"><img src="assets/logos/scikitlearn.svg" alt="" loading="lazy" width="26" height="26"><span>Scikit-learn</span></div>
+            <div class="tile concept"><span>Regression</span></div>
+            <div class="tile concept"><span>Classification</span></div>
+            <div class="tile concept"><span>Clustering</span></div>
+          </div>
         </div>
-        <div class="skillcard" data-fade>
-          <h4>Databases</h4>
-          <ul><li>SQL Server</li><li>Data Warehousing (Star Schema, Snowflake Schema)</li></ul>
+        <div class="skillgroup">
+          <h3 class="sg-title">Databases</h3>
+          <div class="tiles">
+            <div class="tile"><img src="assets/logos/sqlserver.svg" alt="" loading="lazy" width="26" height="26"><span>SQL Server</span></div>
+            <div class="tile concept"><span>Data Warehousing<em>Star &middot; Snowflake schema</em></span></div>
+          </div>
         </div>
-        <div class="skillcard" data-fade>
-          <h4>Tools</h4>
-          <ul><li>Git</li><li>GitHub</li><li>Jupyter</li><li>VS Code</li><li>Google Colab</li></ul>
+        <div class="skillgroup">
+          <h3 class="sg-title">Tools</h3>
+          <div class="tiles">
+            <div class="tile"><img src="assets/logos/git.svg" alt="" loading="lazy" width="26" height="26"><span>Git</span></div>
+            <div class="tile"><img src="assets/logos/github.svg" alt="" loading="lazy" width="26" height="26"><span>GitHub</span></div>
+            <div class="tile"><img src="assets/logos/jupyter.svg" alt="" loading="lazy" width="26" height="26"><span>Jupyter</span></div>
+            <div class="tile"><img src="assets/logos/vscode.svg" alt="" loading="lazy" width="26" height="26"><span>VS Code</span></div>
+            <div class="tile"><img src="assets/logos/colab.svg" alt="" loading="lazy" width="26" height="26"><span>Google Colab</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -655,9 +698,11 @@
       <h2 class="big"><span class="mask"><span data-line>Looking for a <span class="lime">junior Data Analyst,</span></span></span>
         <span class="mask"><span data-line><span class="lime">BI Analyst or Business Analyst</span> role.</span></span></h2>
       <div class="contact" data-fade>
-        <a class="btn solid" href="mailto:yoyoelsayed101@gmail.com">yoyoelsayed101@gmail.com</a>
-        <a class="btn outline" href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">github.com/Uosiphsayed</a>
-        <a class="btn outline" href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener">kaggle.com/jookks101</a>
+        <a class="btn solid" href="mailto:yoyoelsayed101@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5 12 13l9-6.5"/></svg> yoyoelsayed101@gmail.com</a>
+        <a class="btn outline" href="https://www.linkedin.com/in/youssef-elsayed-498b83369" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+        <a class="btn outline" href="https://github.com/Uosiphsayed" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
+        <a class="btn outline" href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M.1025 7.3475c-.0681 0-.1022.0341-.1022.102v6.752c0 .0681.034.1022.1022.1022h.7049c.068 0 .1022-.034.1022-.1023v-1.481l.4187-.3985 1.5016 1.91c.041.0477.0884.0716.143.0716h.9091c.0476 0 .0748-.0135.0817-.0407.0135-.041.0066-.075-.0206-.1023l-1.9816-2.4618 1.9002-1.8384c.0204-.0205.0237-.051.01-.092-.0137-.0339-.0408-.051-.0816-.051h-.9398c-.0477 0-.0953.024-.143.0716L.9096 11.607V7.4496c0-.0679-.0342-.102-.1022-.102zm18.0417 0c-.068 0-.102.0341-.102.102v6.752c0 .0681.034.102.102.102h.705c.068 0 .102-.034.102-.102v-6.752c0-.068-.034-.102-.102-.102zM5.961 9.6254c-.5653 0-1.11.1806-1.6343.5415-.0545.0545-.0648.102-.0307.143l.3676.5208c.0272.0477.0717.0545.133.0204.3948-.2722.783-.4086 1.1644-.4086.2927 0 .5158.0886.669.2656.1532.1771.2197.3917.1992.6436-.6606.0681-1.1545.1495-1.4813.245-.8308.2383-1.2461.6913-1.2461 1.3586 0 .4222.1533.7695.4598 1.0419.3132.2654.6845.3982 1.1134.3982.4698 0 .8545-.1125 1.1542-.3372v.1432c0 .0682.0374.102.1123.102h.7048c.068 0 .102-.0338.102-.102V11.372c0-.6604-.2245-1.1406-.6739-1.4403-.3065-.2043-.6776-.3063-1.1134-.3063zm4.3225 0c-.6742 0-1.195.2622-1.5627.7865-.3133.4359-.4699.9671-.4699 1.5936 0 .6604.1634 1.2087.4903 1.6444.3744.4972.892.7455 1.5526.7455.5313 0 .9567-.1327 1.2768-.3982v.531c0 .858-.4122 1.287-1.236 1.287-.361 0-.732-.1907-1.1132-.572a.098.098 0 00-.0716-.0306c-.034 0-.0613.0102-.0817.0307l-.4802.48c-.0408.0613-.0375.1124.0103.1532.1361.1157.2554.2129.3576.2911.102.0783.1905.1413.2656.189.354.1975.7284.2961 1.1235.2961.6808 0 1.207-.1925 1.5781-.577.3711-.3848.5567-.9484.5567-1.6903V9.8196c0-.068-.034-.102-.102-.102h-.705c-.0682 0-.1021.034-.1021.102v.2043c-.3471-.2657-.7763-.3985-1.287-.3985zm4.8021 0c-.6742 0-1.195.2622-1.5627.7865-.3132.4359-.4699.9671-.4699 1.5936 0 .6604.1633 1.2087.4903 1.6444.3744.4972.892.7455 1.5526.7455.5311 0 .9566-.1327 1.2768-.3982v.531c0 .858-.4122 1.287-1.236 1.287-.361 0-.732-.1907-1.1133-.572a.098.098 0 00-.0716-.0306c-.034 0-.0612.0102-.0816.0307l-.48.48c-.0409.0613-.0376.1124.01.1532.1363.1157.2555.2129.3576.2911.1021.0783.1906.1413.2657.189.354.1975.7285.2961 1.1237.2961.6808 0 1.2068-.1925 1.5781-.577.371-.3848.5565-.9484.5565-1.6903V9.8196c0-.068-.034-.102-.102-.102h-.7049c-.0682 0-.1022.034-.1022.102v.2043c-.3474-.2657-.7763-.3985-1.287-.3985zm6.7457 0c-.6537 0-1.185.211-1.5936.6332-.4427.4632-.664 1.0283-.664 1.6956 0 .7083.225 1.2905.6743 1.7467.463.463 1.042.6945 1.7366.6945.6467 0 1.2154-.1838 1.7057-.5515.0545-.041.0545-.0884 0-.143l-.4802-.4903c-.041-.0409-.0919-.0409-.1533 0-.2998.2112-.6368.3167-1.0112.3167-.4222 0-.7729-.119-1.052-.3576-.2452-.2248-.3882-.5038-.429-.8375h3.3197c.0679 0 .1022-.0341.1022-.1023l.01-.2244c.0341-.6878-.1668-1.26-.6025-1.7162-.4224-.4426-.9432-.664-1.5627-.664zm-.0206.7865c.3268 0 .6062.1056.8377.3166.2452.211.371.4734.378.7865h-2.4618c.0613-.3269.2077-.5925.4392-.7968.2313-.2042.5004-.3063.8069-.3063zm-11.4249.102c.6196 0 1.0146.2181 1.1848.6538v1.6854c-.1702.4358-.5755.6538-1.2155.6538-.3133 0-.5687-.0986-.7661-.2963-.2656-.2518-.3983-.6538-.3983-1.2053 0-.9941.3984-1.4914 1.1951-1.4914zm4.802 0c.6196 0 1.0148.2181 1.1851.6538h-.0002v1.6854c-.1703.4358-.5755.6538-1.2155.6538-.3132 0-.5686-.0986-.7661-.2963-.2655-.2518-.3983-.6538-.3983-1.2053 0-.9941.3983-1.4914 1.195-1.4914zm-8.3586 1.6547v1.0215c-.286.286-.6675.412-1.1441.3779-.1703-.0135-.32-.0663-.4493-.1582-.1294-.0919-.2045-.2129-.2249-.3627-.0341-.2657.1158-.47.4495-.6129.2452-.1088.7013-.1974 1.3688-.2656z"/></svg> Kaggle</a>
+        <a class="btn outline" href="https://www.instagram.com/joe_1___1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg> Instagram</a>
       </div>
       <div class="outro-addr">uosiphsayed.github.io</div>
       <div class="foot">
@@ -749,18 +794,18 @@
     ['.job:nth-of-type(2) .meta','مشروع واجهات أمامية'],
     ['.job:nth-of-type(2) p','موقع متجاوب بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و <bdi>Bootstrap</bdi>، بتركيز على جودة الواجهة وسهولة الاستخدام.'],
     ['#skills .sec-title .mask>span','المهارات<span class="lime">.</span>'],
-    ['.skillcard:nth-child(1) h4','البرمجة'],
-    ['.skillcard:nth-child(1) li',['<bdi>Python</bdi>','<bdi>SQL</bdi>','<bdi>C++</bdi>']],
-    ['.skillcard:nth-child(2) h4','تحليل البيانات'],
-    ['.skillcard:nth-child(2) li',['<bdi>Pandas</bdi>','<bdi>NumPy</bdi>','<bdi>Excel</bdi>','<bdi>Power Query</bdi>','الجداول المحورية']],
-    ['.skillcard:nth-child(3) h4','الرسوم البيانية'],
-    ['.skillcard:nth-child(3) li',['<bdi>Power BI</bdi>','<bdi>Tableau</bdi>','<bdi>Matplotlib</bdi>','<bdi>Seaborn</bdi>','<bdi>Streamlit</bdi>']],
-    ['.skillcard:nth-child(4) h4','تعلّم الآلة'],
-    ['.skillcard:nth-child(4) li',['<bdi>Scikit-learn</bdi>','الانحدار','التصنيف','التجميع']],
-    ['.skillcard:nth-child(5) h4','قواعد البيانات'],
-    ['.skillcard:nth-child(5) li',['<bdi>SQL Server</bdi>','مستودع البيانات (المخطط النجمي، مخطط ندفة الثلج)']],
-    ['.skillcard:nth-child(6) h4','الأدوات'],
-    ['.skillcard:nth-child(6) li',['<bdi>Git</bdi>','<bdi>GitHub</bdi>','<bdi>Jupyter</bdi>','<bdi>VS Code</bdi>','<bdi>Google Colab</bdi>']],
+    ['.skillgroup:nth-child(1) .sg-title','البرمجة'],
+    ['.skillgroup:nth-child(2) .sg-title','تحليل البيانات'],
+    ['.skillgroup:nth-child(2) .tile:nth-child(4) span','<bdi>Power Query</bdi>'],
+    ['.skillgroup:nth-child(2) .tile:nth-child(5) span','الجداول المحورية'],
+    ['.skillgroup:nth-child(3) .sg-title','الرسوم البيانية'],
+    ['.skillgroup:nth-child(4) .sg-title','تعلّم الآلة'],
+    ['.skillgroup:nth-child(4) .tile:nth-child(2) span','الانحدار'],
+    ['.skillgroup:nth-child(4) .tile:nth-child(3) span','التصنيف'],
+    ['.skillgroup:nth-child(4) .tile:nth-child(4) span','التجميع'],
+    ['.skillgroup:nth-child(5) .sg-title','قواعد البيانات'],
+    ['.skillgroup:nth-child(5) .tile:nth-child(2) span','مستودع البيانات<em>نجمي &middot; ندفة الثلج</em>'],
+    ['.skillgroup:nth-child(6) .sg-title','الأدوات'],
     ['.big .mask>span',['أبحث عن دور <span class="lime">محلل بيانات مبتدئ،</span>','<span class="lime">محلل ذكاء أعمال أو محلل أعمال</span>.']],
     ['.foot span',['يوسف السيد &middot; &copy; 2026']]
   ];
