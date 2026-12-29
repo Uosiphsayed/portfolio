@@ -221,6 +221,31 @@
   .mask>span{display:block;will-change:transform}
   .lime{color:var(--lime)}
   .hero .lede{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:540px;margin:30px 0 34px}
+  /* ---------- hero marquee bands ---------- */
+  .mq{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .mq-band{position:absolute;left:-16%;width:132%;height:44px;display:flex;align-items:center;overflow:hidden;
+    border-top:1px solid rgba(236,238,228,.075);border-bottom:1px solid rgba(236,238,228,.075);
+    background:linear-gradient(90deg,rgba(236,238,228,.055),rgba(236,238,228,.015) 40%,rgba(236,238,228,.055))}
+  .mq-a{top:74%;transform:rotate(-6.5deg)}
+  .mq-b{top:87%;transform:rotate(6.5deg)}
+  .mq-track{display:flex;flex:0 0 auto;white-space:nowrap;will-change:transform;
+    animation:mqScroll 62s linear infinite}
+  .mq-b .mq-track{animation-duration:74s;animation-direction:reverse}
+  .mq-run{display:inline-flex;align-items:center}
+  .mq-run span{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(236,238,228,.19);padding:0 24px}
+  .mq-run i{font-style:normal;font-size:8px;color:rgba(201,226,101,.30);line-height:1}
+  @keyframes mqScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  html.reduced .mq-track{animation:none}
+  @media (prefers-reduced-motion: reduce){ .mq-track{animation:none} }
+  html[data-theme="light"] .mq-run span{color:rgba(20,26,20,.24)}
+  html[data-theme="light"] .mq-band{border-color:rgba(20,26,20,.08);
+    background:linear-gradient(90deg,rgba(20,26,20,.05),rgba(20,26,20,.012) 40%,rgba(20,26,20,.05))}
+  @media(max-width:700px){
+    .mq-band{height:36px;left:-24%;width:148%}
+    .mq-a{top:76%;transform:rotate(-8deg)}
+    .mq-b{top:87%;transform:rotate(8deg)}
+    .mq-run span{font-size:10px;letter-spacing:.26em;padding:0 16px}
+  }
   .cta{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;
   .btn svg{width:14px;height:14px;flex:0 0 auto;opacity:.8}
@@ -593,6 +618,10 @@
         </g>
       </svg>
     </div>
+  </div>
+  <div class="mq" aria-hidden="true">
+    <div class="mq-band mq-a"><div class="mq-track"><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div></div></div>
+    <div class="mq-band mq-b"><div class="mq-track"><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div></div></div>
   </div>
     <div class="wrap">
       <div class="kicker" data-fade>Data analyst · BI analyst · Business analyst · Open to junior roles</div>
