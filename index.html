@@ -276,7 +276,8 @@
   .tile em{font-style:normal;font-size:9px;letter-spacing:.04em;color:var(--muted);opacity:.72;display:block;margin-top:2px}
   .tile:hover{border-color:rgba(201,226,101,.42);background:#16202f}
   .tile:hover img{filter:none;opacity:1}
-  .tile.concept::before{content:"";width:16px;height:1px;background:var(--lime);opacity:.65}
+  .tile.concept::before{content:"";display:block;width:26px;height:26px;
+    background:linear-gradient(var(--lime),var(--lime)) center/16px 1px no-repeat;opacity:.75}
   .tile.concept span{font-size:11.5px;color:var(--fg)}
   html[data-theme="light"] .tile{background:#fff}
   html[data-theme="light"] .tile:hover{background:#fbfbf4}
