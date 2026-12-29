@@ -122,11 +122,17 @@
   #curtain .bar{position:absolute;bottom:0;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
   #curtain .bar i{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:left}
   #curtain .cwrap{display:grid;place-items:center;gap:20px}
-  #curtain .sigwrap{position:relative;display:inline-block;margin-top:4px;transform:rotate(-4deg)}
+  #curtain .lockup{position:relative;display:inline-block;text-align:center}
+  #curtain .wordmark{display:block;font-weight:800;letter-spacing:-.055em;line-height:.88;
+    font-size:clamp(62px,11.5vw,164px);color:var(--fg)}
+  #curtain .sigwrap{position:absolute;left:50%;top:50%;width:94%;
+    transform:translate(-50%,-46%) rotate(-6deg);pointer-events:none}
   #curtain .sig{display:block;font-family:'YE Hand',"Segoe Script","Bradley Hand",cursive;font-weight:600;
-    font-size:clamp(56px,8.6vw,112px);line-height:.95;color:var(--fg);clip-path:inset(0 100% 0 0)}
-  #curtain .nib{position:absolute;top:6%;left:0;width:2px;height:88%;background:var(--lime);
-    border-radius:2px;transform:translateX(-1px)}
+    font-size:clamp(38px,7vw,94px);line-height:1;color:var(--lime);white-space:nowrap;
+    clip-path:inset(0 100% 0 0)}
+  #curtain .swoosh{position:absolute;left:4%;width:94%;top:86%;height:22px;overflow:visible}
+  #curtain .swoosh path{fill:none;stroke:var(--lime);stroke-width:2.2;stroke-linecap:round;
+    stroke-dasharray:620;stroke-dashoffset:620}
 
   /* ---------- header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:120;transition:background .5s var(--ease),border-color .5s}
@@ -343,9 +349,14 @@
     <text x="12" y="28.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="20" font-weight="800" letter-spacing="-1" fill="#eceee4">Y</text>
     <text x="30" y="28.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="20" font-weight="800" letter-spacing="-1" fill="#c9e265">E</text>
   </svg>
-  <div class="sigwrap">
-    <span class="sig">Yousef Elsayed</span>
-    <span class="nib" aria-hidden="true"></span>
+  <div class="lockup">
+    <span class="wordmark">Portfolio</span>
+    <div class="sigwrap">
+      <span class="sig">Yousef Elsayed</span>
+      <svg class="swoosh" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 26 C 96 4, 214 3, 302 13 C 344 18, 372 24, 394 31"/>
+      </svg>
+    </div>
   </div>
   </div>
   <div class="bar"><i></i></div>
@@ -734,17 +745,17 @@
   /* ---------- intro: the name types itself out, then the curtain lifts ---------- */
   const HOLD=/(?:\?|&)intro=hold/.test(location.search);   /* screenshot/debug: freeze mid-draw */
   const intro=gsap.timeline({paused:true});
-  intro.from('#curtain .mono',{opacity:0,y:10,duration:.45,ease:'power2.out'})
+  intro.from('#curtain .mono',{opacity:0,y:8,duration:.3,ease:'power2.out'})
+       .from('#curtain .wordmark',{opacity:0,y:14,duration:.5,ease:'power2.out'},'-=.2')
        .fromTo('#curtain .sig',{clipPath:'inset(0 100% 0 0)'},
-         {clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'power1.inOut'},'-=.1')
-       .fromTo('#curtain .nib',{left:'0%'},{left:'100%',duration:1.2,ease:'power1.inOut'},'<')
-       .to('#curtain .nib',{opacity:0,duration:.25},'-=.2')
-       .to('#curtain .bar i',{scaleX:1,duration:.5,ease:'power2.inOut'},'+=.1')
+         {clipPath:'inset(0 0% 0 0)',duration:1.0,ease:'power1.inOut'},'-=.05')
+       .to('#curtain .swoosh path',{strokeDashoffset:0,duration:.5,ease:'power2.inOut'},'-=.15')
+       .to('#curtain .bar i',{scaleX:1,duration:.45,ease:'power2.inOut'},'-=.05')
        .to('#curtain',{yPercent:-100,duration:.8,ease:'power4.inOut'},'+=.05')
        .set('#curtain',{display:'none'})
        .from('.hero .mask>span',{yPercent:112,duration:1.05,stagger:.09,ease:'power4.out'},'-=.45')
        .from('.hero [data-fade]',{y:26,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.7');
-  if(HOLD){ intro.seek(1.0,false); } else { intro.play(0); }
+  if(HOLD){ intro.seek(1.15,false); } else { intro.play(0); }
 
   /* ---------- header + progress ---------- */
   ScrollTrigger.create({start:40,onEnter:()=>document.getElementById('hdr').classList.add('solid'),
