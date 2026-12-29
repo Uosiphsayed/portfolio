@@ -20,14 +20,14 @@
 <style>
   :root{
     --chip-fg:#c5cddb;
-    --header-bg:rgba(11,15,22,.82);
-    --card-grad:linear-gradient(180deg,#18202c,#101620);
+    --header-bg:rgba(16,23,37,.85);
+    --card-grad:linear-gradient(180deg,#1d2636,#141c29);
     --dot:#eceee4;
     --dot-lime:#c9e265;
-    --ink:#0b0f16;
-    --ink2:#121824;
-    --panel:#161d29;
-    --line:#2c3546;
+    --ink:#101725;
+    --ink2:#161f2e;
+    --panel:#1b2434;
+    --line:#313c50;
     --fg:#f3f6fb;
     --muted:#a3adbf;
     --lime:#c9e265;
@@ -50,9 +50,9 @@
   /* ---------- atmosphere ---------- */
   .veil{position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(60vw 50vw at 12% 0%, rgba(201,226,101,.09), transparent 62%),
-      radial-gradient(50vw 45vw at 96% 26%, rgba(201,226,101,.05), transparent 60%),
-      radial-gradient(40vw 40vw at 50% 108%, rgba(201,226,101,.05), transparent 60%);
+      radial-gradient(60vw 50vw at 12% 0%, rgba(201,226,101,.12), transparent 62%),
+      radial-gradient(50vw 45vw at 96% 26%, rgba(201,226,101,.07), transparent 60%),
+      radial-gradient(40vw 40vw at 50% 108%, rgba(201,226,101,.06), transparent 60%);
   }
   .veil:after{content:"";position:absolute;inset:0;opacity:.05;
     background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1px);background-size:3px 3px}
@@ -121,7 +121,7 @@
   .script{font-family:"Segoe Script","Bradley Hand",cursive;font-size:clamp(30px,3.4vw,44px);color:var(--lime);line-height:1;margin-bottom:6px;transform:rotate(-3deg);display:inline-block}
   .sec-title{font-size:clamp(44px,6.6vw,88px);letter-spacing:-.045em}
   .about-copy p{color:var(--muted);font-size:clamp(15px,1.5vw,17px);max-width:520px}
-  .portrait{position:relative;aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#101620}
+  .portrait{position:relative;aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#141c29}
 .portrait .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
     filter:grayscale(1) contrast(1.12) brightness(.95);will-change:transform}
   .portrait .screen{position:absolute;inset:0;pointer-events:none;opacity:.55;
@@ -134,7 +134,7 @@
   html[data-theme="light"] .portrait .tint{opacity:.16}
   .portrait .arc{position:absolute;inset:0;pointer-events:none;z-index:2}
   .portrait:after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;
-    background:linear-gradient(to top, rgba(11,15,22,.90), rgba(6,7,5,0))}
+    background:linear-gradient(to top, rgba(16,23,37,.90), rgba(6,7,5,0))}
   html[data-theme="light"] .portrait:after{background:linear-gradient(to top, rgba(245,244,236,.92), rgba(245,244,236,0))}
   .portrait .tagline{position:absolute;z-index:3;left:16px;bottom:14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
