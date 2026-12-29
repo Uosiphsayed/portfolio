@@ -251,7 +251,7 @@
   .workhead p{color:var(--muted);max-width:520px;font-size:15px;margin:0}
   .stack{display:grid;gap:22px}
   /* ---------- work strip ---------- */
-  .strip{--cw:min(900px,92vw);position:relative}
+  .strip{--cw:min(1120px,92vw);position:relative}
   .strip-pin{position:relative}
   .strip-pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:70px 0 12px;box-sizing:border-box}
   .strip-vp{overflow:hidden;padding:10px 0 4px}
@@ -286,13 +286,13 @@
   @media (prefers-reduced-motion: reduce){.strip-track .proj{opacity:1}
     .strip-pin-inner{position:static;min-height:0;display:block;padding:0}}
   html.reduced .strip-pin-inner{position:static;min-height:0;display:block;padding:0}
-  .proj{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1.12fr;border:1px solid var(--line);border-radius:20px;
+  .proj{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1.28fr;border:1px solid var(--line);border-radius:20px;
     overflow:hidden;background:var(--card-grad);box-shadow:0 40px 90px -60px rgba(0,0,0,.9)}
   .proj .body{padding:26px 30px}
   .proj .shot{position:relative;border-left:1px solid var(--line);background:var(--ink);overflow:hidden;min-height:100%;
     display:flex;align-items:center;justify-content:center}
   .proj .shot img{width:100%;height:auto;max-width:none;object-fit:contain;display:block}
-  @media(max-width:900px){.proj{grid-template-columns:1fr;position:static}.proj .shot{border-left:0;border-top:1px solid var(--line);aspect-ratio:16/10;min-height:0}
+  @media(max-width:900px){.proj{grid-template-columns:1fr;position:static}.proj .shot{border-left:0;border-top:1px solid var(--line);aspect-ratio:auto;min-height:0;display:block}
     .strip-pin-inner{position:static;min-height:0;display:block;padding:0}}
   .tag{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim)}
   .proj h3{font-size:clamp(22px,2.4vw,30px);margin:12px 0 14px}
@@ -600,7 +600,7 @@
           <div class="body">
             <div class="tag">Analysis · Python</div>
             <h3><a href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">Carrefour Retail Sales — cleaning &amp; EDA</a></h3>
-            <p>Egyptian retail transactions with missing values, placeholder sentinels and negative prices. A naive sum of the export reports 826.8M EGP of revenue; after validation it is 43.2M. Every cleaning rule is written down, including the one that matters: placeholder values are excluded, never imputed. Then the questions a category manager actually asks.</p>
+            <p>Egyptian retail transactions, cleaned: missing values, placeholder sentinels and negative prices inflated the export to 826.8M EGP; validated, it is 43.2M. Placeholders are excluded, never imputed, and every rule is written down.</p>
             <ul class="metrics"><li><b>19×</b>revenue overstated before cleaning</li><li><b>94.2%</b>of revenue from electronics</li><li><b>7</b>charts</li></ul>
             <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
