@@ -412,7 +412,7 @@
 </header>
 
 <div class="sideindex" aria-hidden="true">
-  <div class="count"><b id="cur">01</b> / 06</div>
+  <div class="count"><b id="cur">01</b> / 07</div>
   <div class="arrows">
     <button id="up" aria-label="Previous section">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -569,7 +569,27 @@
     </div>
   </section>
 
-  <!-- 05 skills -->
+  <!-- 05 education -->
+  <section id="education" data-section>
+    <div class="wrap">
+      <div class="script" data-fade>Academic</div>
+      <h2 class="sec-title" style="margin-bottom:44px"><span class="mask"><span data-line>Education<span class="lime">.</span></span></span></h2>
+      <div class="timeline">
+        <div class="job" data-fade>
+          <h4>Misr University for Science and Technology (MUST)</h4>
+          <div class="meta">Bachelor's in Computer Science · expected 2027</div>
+          <p>GPA 3.37, ranked in the top 10 of the class.</p>
+        </div>
+        <div class="job" data-fade>
+          <h4>Instant Software Solutions</h4>
+          <div class="meta">Data analysis training · 2026 - present</div>
+          <p>Excel, Power Query, dashboarding and SQL.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 skills -->
   <section id="skills" data-section>
     <div class="wrap">
       <div class="script" data-fade>Day to day</div>
@@ -659,7 +679,7 @@
     ['#work .sec-title .mask>span','الأعمال<span class="lime">.</span>'],
     ['#work .workhead p','أربعة مشاريع، كل واحد مبني من البداية للنهاية: ملف خام ← نموذج نظيف ← تحليل ← شيء يقدر المدير يتصرف بناءً عليه.'],
     ['#about .sec-title .mask>span','نبذة<span class="lime">.</span>'],
-    ['.script',['أعمال مختارة','أهلاً!','المسار المهني','يوم بيوم','خلّينا نتكلم']],
+    ['.script',['أعمال مختارة','أهلاً!','المسار المهني','الدراسة','يوم بيوم','خلّينا نتكلم']],
     ['.about-copy p','أبدأ بالجزء الممل أولاً — نموذج البيانات، وفحوص الجودة، والتعريفات — حتى يكون الداشبورد المبني فوقه جديراً بالثقة. شغلي في نقطة التقاء هندسة البرمجيات بالتحليل: مخططات، و <bdi>SQL</bdi>، وخطوط بيانات، وبعدها الرسم الذي يُتخذ عليه القرار.'],
     ['.stats .stat span',['طلب داخل نموذج نجمي','إيرادات جرى تحليلها','المعدل التراكمي · من العشرة الأوائل','مشاريع من البداية للنهاية']],
     ['.stack .proj:nth-child(1) .tag','المشروع الرئيسي · نمذجة بيانات'],
@@ -888,7 +908,7 @@
   });
 
   /* ---------- chapter sweep (intro -> work -> about ...) ---------- */
-  const SEC_LABELS={top:'INTRO',work:'WORK',about:'ABOUT',experience:'EXPERIENCE',skills:'SKILLS',contact:'CONTACT'};
+  const SEC_LABELS={top:'INTRO',work:'WORK',about:'ABOUT',experience:'EXPERIENCE',education:'EDUCATION',skills:'SKILLS',contact:'CONTACT'};
   const secLabel=(el)=>{
     if(!el) return '';
     const id=el.id||'';
