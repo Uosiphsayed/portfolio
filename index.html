@@ -289,6 +289,10 @@
   .metrics{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
   .metrics li{font-size:12.5px;color:var(--muted)}
   .metrics b{display:block;font-size:19px;color:var(--fg);letter-spacing:-.02em}
+  .projlinks{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px}
+  .projlinks a{margin:0}
+  .caselink{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);font-weight:600}
+  .caselink:hover{text-decoration:underline}
   .repolink{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);margin:0 0 18px;font-weight:600}
   .repolink:hover{text-decoration:underline}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -562,10 +566,13 @@
         <article class="proj" data-card>
           <div class="body">
             <div class="tag">Flagship · Data modelling</div>
-            <h3><a href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">Supply Chain Performance &amp; Fulfillment</a></h3>
+            <h3><a href="work/supply-chain.html">Supply Chain Performance &amp; Fulfillment</a></h3>
             <p>A flat, contradictory order export became a star schema: one fact table at order-line grain and four dimensions. The fact table carries a quality layer — KPI inclusion, negative quantities, missing shipping cost, impossible date sequences, conflicting duplicates — so bad rows are explained instead of silently dropped.</p>
             <ul class="metrics"><li><b>25,000</b>orders</li><li><b>33.3%</b>margin</li><li><b>96%</b>fulfillment</li><li><b>6</b>quality flags</li></ul>
-            <a class="repolink" href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">View the repo ←</a>
+            <div class="projlinks">
+              <a class="caselink" href="work/supply-chain.html">Read the case study ←</a>
+              <a class="repolink" href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">View the repo ←</a>
+            </div>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Star schema</span><span class="chip">SQL</span><span class="chip">Pivot dashboard</span></div>
           </div>
           <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy"></div>
