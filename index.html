@@ -240,6 +240,24 @@
   html[data-theme="light"] .mq-run span{color:rgba(20,26,20,.24)}
   html[data-theme="light"] .mq-band{border-color:rgba(20,26,20,.08);
     background:linear-gradient(90deg,rgba(20,26,20,.05),rgba(20,26,20,.012) 40%,rgba(20,26,20,.05))}
+  /* the intro layer: the same two bands, louder, for one and a third seconds, then gone */
+  .mq-intro{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    animation:mqIntroDrift 1.35s cubic-bezier(.32,0,.36,1) forwards}
+  .mq-intro .mq-band{height:58px;border-color:rgba(236,238,228,.14);
+    background:linear-gradient(90deg,rgba(236,238,228,.11),rgba(236,238,228,.04) 42%,rgba(236,238,228,.11))}
+  .mq-intro .mq-a{top:42%;transform:rotate(-9deg)}
+  .mq-intro .mq-b{top:55%;transform:rotate(9deg)}
+  .mq-intro .mq-track{animation-duration:120s}
+  .mq-intro .mq-b .mq-track{animation-duration:150s}
+  .mq-intro .mq-run span{font-size:13px;letter-spacing:.34em;color:rgba(236,238,228,.40)}
+  .mq-intro .mq-run i{color:rgba(201,226,101,.55)}
+  .mq-intro.is-out{opacity:0;transition:opacity .3s ease}
+  .mq-intro.is-out .mq-band{transition:transform .34s cubic-bezier(.66,0,.9,.16)}
+  .mq-intro.is-out .mq-a{transform:translate(-10vw,-46vh) rotate(-9deg)}
+  .mq-intro.is-out .mq-b{transform:translate(10vw,46vh) rotate(9deg)}
+  @keyframes mqIntroDrift{from{transform:scale(1.07) translateY(.6vh)}to{transform:scale(1) translateY(-1.4vh)}}
+  html.reduced .mq-intro{display:none}
+  @media (prefers-reduced-motion: reduce){ .mq-intro{display:none} }
   @media(max-width:700px){
     .mq-band{height:36px;left:-24%;width:148%}
     .mq-a{top:76%;transform:rotate(-8deg)}
@@ -622,6 +640,10 @@
   <div class="mq" aria-hidden="true">
     <div class="mq-band mq-a"><div class="mq-track"><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div></div></div>
     <div class="mq-band mq-b"><div class="mq-track"><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div></div></div>
+  </div>
+  <div class="mq-intro" id="mqIntro" aria-hidden="true">
+    <div class="mq-band mq-a"><div class="mq-track"><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div></div>
+    <div class="mq-band mq-b"><div class="mq-track"><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div><div class="mq-run"><span>Excel</span><i>&#10022;</i><span>SQL</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Power BI</span><i>&#10022;</i><span>Tableau</span><i>&#10022;</i></div></div>
   </div>
     <div class="wrap">
       <div class="kicker" data-fade>Data analyst · BI analyst · Business analyst · Open to junior roles</div>
@@ -1538,5 +1560,27 @@ window.addEventListener('scroll',t,{passive:true});window.addEventListener('load
   })();
 
 </script>
+<script>
+/* hero band intro: decorative only, the page is already fully there underneath */
+(function(){
+  var el=document.getElementById('mqIntro'); if(!el) return;
+  var reduce=false;
+  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('reduced'); }catch(e){}
+  var seen=false; try{ seen=sessionStorage.getItem('ye-band-intro')==='1'; }catch(e){}
+  if(reduce||seen){ el.parentNode.removeChild(el); return; }
+  var done=false;
+  function finish(){
+    if(done) return; done=true;
+    el.classList.add('is-out');
+    try{ sessionStorage.setItem('ye-band-intro','1'); }catch(e){}
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },420);
+  }
+  var t=setTimeout(finish,1350);
+  ['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(ev){
+    window.addEventListener(ev,function(){ clearTimeout(t); finish(); },{passive:true,once:true});
+  });
+})();
+</script>
+
 </body>
 </html>
