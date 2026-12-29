@@ -6,30 +6,29 @@
 <title>Monogram options</title>
 <style>
   :root{--bg:#0d1014;--fg:#f2f1ea;--lime:#c8f751;--line:rgba(255,255,255,.10);--muted:#8b8f96}
-  html[data-theme="light"]{--bg:#f5f4ec;--fg:#14181d;--lime:#5f8a00;--line:rgba(0,0,0,.12);--muted:#6b7078}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
   .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
-  h1{font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:44px 0 18px}
-  .hdr{border-bottom:1px solid var(--line);padding:16px 0}
+  h1{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:38px 0 12px}
+  .hdr{border-bottom:1px solid var(--line);padding:14px 0}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
   .links{display:flex;gap:22px;font-size:13.5px;color:var(--muted);align-items:center}
   .pill{border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--fg)}
-  .mono{display:block;height:25px;width:auto;overflow:visible}
-  .row{display:flex;align-items:flex-end;gap:34px;padding:18px 0 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .cell{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-  .cap{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .zoom svg{height:96px;width:auto}
-  .light{background:#f5f4ec;color:#14181d;--fg:#14181d;--lime:#5f8a00;--line:rgba(0,0,0,.12);--muted:#6b7078;border-radius:14px;padding:18px 22px}
+  .mk{display:block;height:25px;width:auto;overflow:visible}
+  .row{display:flex;align-items:flex-end;gap:40px;padding:14px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .cell{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .cap{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .zoom svg{height:104px;width:auto}
+  .light{background:#f5f4ec;color:#14181d;border-radius:14px;padding:14px 20px;--muted:#6b7078}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <h1>Current mark — in the header</h1>
+  <h1>Current mark</h1>
   <div class="hdr">
     <div class="nav">
-      <svg class="mono" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+      <svg class="mk" viewBox="0 0 40 32" fill="none" aria-hidden="true">
         <g opacity=".16" transform="translate(1.8,2.2)"><path d="M2 6 12 17M22 6 12 17M12 17V26M26 6V26M26 6H35M26 16H32M26 26H35" stroke="currentColor" stroke-width="3.6"/></g>
         <path d="M2 6 12 17M22 6 12 17M12 17V26" stroke="#f2f1ea" stroke-width="3.6"/>
         <path d="M26 6V26M26 6H35M26 16H32M26 26H35" stroke="#c8f751" stroke-width="3.6"/>
@@ -38,79 +37,83 @@
     </div>
   </div>
 
-  <h1>Option A — shared-stem ligature</h1>
+  <h1>Option A — shared-stem ligature, monoline</h1>
   <div class="hdr">
     <div class="nav">
-      <svg class="mono" viewBox="0 0 34 30" fill="none" aria-hidden="true">
-        <g opacity=".22" transform="translate(1.5,1.7)" stroke="#c8f751"><path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4" stroke="#f2f1ea" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke="#c8f751" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg class="mk" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+        <path d="M1 2.5 9 10.5M17 2.5 9 10.5M9 10.5V23.5" stroke="#f2f1ea" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M9 2.5H18.4M9 14H15.4M9 23.5H18.4" stroke="#c8f751" stroke-width="2.4" stroke-linecap="butt"/>
       </svg>
       <div class="links"><span>Work</span><span>About</span><span>Experience</span><span>Skills</span><span class="pill">Let's talk</span></div>
     </div>
   </div>
 
-  <h1>Option B — accent chip, counterform letters</h1>
+  <h1>Option B — accent chip, counterform ligature</h1>
   <div class="hdr">
     <div class="nav">
-      <svg class="mono" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="#c8f751"/>
-        <g stroke="#0d1014" stroke-width="2.7" stroke-linecap="square" stroke-linejoin="miter">
-          <path d="M9.4 8.6 15.6 14.4M21.8 8.6 15.6 14.4M15.6 14.4V23.4"/>
-          <path d="M15.6 8.6H21.4M15.6 16.6H19.6M15.6 23.4H21.4"/>
-        </g>
+      <svg class="mk" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#c8f751"/>
+        <path d="M6.2 6 12.6 12.2M19 6 12.6 12.2M12.6 12.2V20.4" stroke="#0d1014" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M12.6 6H19.4M12.6 15.4H17.4M12.6 20.4H19.4" stroke="#0d1014" stroke-width="2.5" stroke-linecap="butt"/>
       </svg>
       <div class="links"><span>Work</span><span>About</span><span>Experience</span><span>Skills</span><span class="pill">Let's talk</span></div>
     </div>
   </div>
 
-  <h1>Sizes — A</h1>
+  <h1>A — 25 px and 4×</h1>
   <div class="row">
-    <div class="cell"><span class="cap">25 px (header)</span>
-      <svg class="mono" viewBox="0 0 34 30" fill="none" aria-hidden="true">
-        <g opacity=".22" transform="translate(1.5,1.7)" stroke="#c8f751"><path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4" stroke="#f2f1ea" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke="#c8f751" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="cell"><span class="cap">25 px</span>
+      <svg class="mk" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+        <path d="M1 2.5 9 10.5M17 2.5 9 10.5M9 10.5V23.5" stroke="#f2f1ea" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M9 2.5H18.4M9 14H15.4M9 23.5H18.4" stroke="#c8f751" stroke-width="2.4" stroke-linecap="butt"/>
       </svg>
     </div>
-    <div class="cell zoom"><span class="cap">4× for inspection</span>
-      <svg viewBox="0 0 34 30" fill="none" aria-hidden="true">
-        <g opacity=".22" transform="translate(1.5,1.7)" stroke="#c8f751"><path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4" stroke="#f2f1ea" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke="#c8f751" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="cell zoom"><span class="cap">4×</span>
+      <svg viewBox="0 0 22 26" fill="none" aria-hidden="true">
+        <path d="M1 2.5 9 10.5M17 2.5 9 10.5M9 10.5V23.5" stroke="#f2f1ea" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M9 2.5H18.4M9 14H15.4M9 23.5H18.4" stroke="#c8f751" stroke-width="2.4" stroke-linecap="butt"/>
       </svg>
     </div>
   </div>
 
-  <h1>Sizes — B</h1>
+  <h1>B — 25 px and 4×</h1>
   <div class="row">
-    <div class="cell"><span class="cap">25 px (header)</span>
-      <svg class="mono" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="#c8f751"/>
-        <g stroke="#0d1014" stroke-width="2.7" stroke-linecap="square"><path d="M9.4 8.6 15.6 14.4M21.8 8.6 15.6 14.4M15.6 14.4V23.4"/><path d="M15.6 8.6H21.4M15.6 16.6H19.6M15.6 23.4H21.4"/></g>
+    <div class="cell"><span class="cap">25 px</span>
+      <svg class="mk" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#c8f751"/>
+        <path d="M6.2 6 12.6 12.2M19 6 12.6 12.2M12.6 12.2V20.4" stroke="#0d1014" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M12.6 6H19.4M12.6 15.4H17.4M12.6 20.4H19.4" stroke="#0d1014" stroke-width="2.5" stroke-linecap="butt"/>
       </svg>
     </div>
-    <div class="cell zoom"><span class="cap">4× for inspection</span>
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="#c8f751"/>
-        <g stroke="#0d1014" stroke-width="2.7" stroke-linecap="square"><path d="M9.4 8.6 15.6 14.4M21.8 8.6 15.6 14.4M15.6 14.4V23.4"/><path d="M15.6 8.6H21.4M15.6 16.6H19.6M15.6 23.4H21.4"/></g>
+    <div class="cell zoom"><span class="cap">4×</span>
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#c8f751"/>
+        <path d="M6.2 6 12.6 12.2M19 6 12.6 12.2M12.6 12.2V20.4" stroke="#0d1014" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M12.6 6H19.4M12.6 15.4H17.4M12.6 20.4H19.4" stroke="#0d1014" stroke-width="2.5" stroke-linecap="butt"/>
       </svg>
     </div>
   </div>
 
-  <h1>Light theme — A then B</h1>
+  <h1>Light theme — A, B, and the current mark</h1>
   <div class="row light">
-    <div class="cell"><span class="cap">A · 25 px</span>
-      <svg class="mono" viewBox="0 0 34 30" fill="none" aria-hidden="true">
-        <g opacity=".22" transform="translate(1.5,1.7)" stroke="#5f8a00"><path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <path d="M5 4.6 13 12.4M21 4.6 13 12.4M13 12.4V25.4" stroke="#14181d" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13 4.6H23.4M13 15H19.8M13 25.4H22.4" stroke="#5f8a00" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="cell"><span class="cap">A</span>
+      <svg class="mk" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+        <path d="M1 2.5 9 10.5M17 2.5 9 10.5M9 10.5V23.5" stroke="#14181d" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M9 2.5H18.4M9 14H15.4M9 23.5H18.4" stroke="#5f8a00" stroke-width="2.4" stroke-linecap="butt"/>
       </svg>
     </div>
-    <div class="cell"><span class="cap">B · 25 px</span>
-      <svg class="mono" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="#5f8a00"/>
-        <g stroke="#f5f4ec" stroke-width="2.7" stroke-linecap="square"><path d="M9.4 8.6 15.6 14.4M21.8 8.6 15.6 14.4M15.6 14.4V23.4"/><path d="M15.6 8.6H21.4M15.6 16.6H19.6M15.6 23.4H21.4"/></g>
+    <div class="cell"><span class="cap">B</span>
+      <svg class="mk" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="25" height="25" rx="6.5" fill="#5f8a00"/>
+        <path d="M6.2 6 12.6 12.2M19 6 12.6 12.2M12.6 12.2V20.4" stroke="#f5f4ec" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M12.6 6H19.4M12.6 15.4H17.4M12.6 20.4H19.4" stroke="#f5f4ec" stroke-width="2.5" stroke-linecap="butt"/>
+      </svg>
+    </div>
+    <div class="cell"><span class="cap">current</span>
+      <svg class="mk" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+        <g opacity=".16" transform="translate(1.8,2.2)"><path d="M2 6 12 17M22 6 12 17M12 17V26M26 6V26M26 6H35M26 16H32M26 26H35" stroke="#14181d" stroke-width="3.6"/></g>
+        <path d="M2 6 12 17M22 6 12 17M12 17V26" stroke="#14181d" stroke-width="3.6"/>
+        <path d="M26 6V26M26 6H35M26 16H32M26 26H35" stroke="#5f8a00" stroke-width="3.6"/>
       </svg>
     </div>
   </div>
