@@ -96,8 +96,9 @@
   @media(max-width:700px){#thread path{stroke:rgba(201,226,101,.26)}}
 
   /* ---------- portrait halftone ---------- */
-  .portrait #dots{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
-    transition:opacity .9s var(--ease)}
+  .portrait .shade{position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:linear-gradient(180deg,rgba(16,23,37,.06) 0%,rgba(16,23,37,.30) 100%);
+    mix-blend-mode:multiply}
 
   /* ---------- outro ---------- */
   .outro{overflow:hidden}
@@ -190,14 +191,15 @@
   .about-copy p{color:var(--muted);font-size:clamp(15px,1.5vw,17px);max-width:520px}
   .portrait{position:relative;aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#141c29}
 .portrait .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
-    filter:grayscale(1) contrast(1.12) brightness(.95);will-change:transform}
-  .portrait .screen{position:absolute;inset:0;pointer-events:none;opacity:.55;
-    background-image:radial-gradient(circle at 1px 1px, rgba(0,0,0,.85) 1.1px, transparent 1.4px);
-    background-size:4px 4px;mix-blend-mode:overlay}
+    filter:grayscale(1) contrast(1.06) brightness(1.02);will-change:transform}
+  .portrait .screen{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:120px 120px}
   .portrait .tint{position:absolute;inset:0;pointer-events:none;background:var(--lime);
-    mix-blend-mode:color;opacity:.22}
+    mix-blend-mode:color;opacity:.34}
   html[data-theme="light"] .portrait .pimg{filter:grayscale(1) contrast(1.18) brightness(1.02)}
-  html[data-theme="light"] .portrait .screen{opacity:.5}
+  html[data-theme="light"] .portrait .screen{opacity:.14}
+  html[data-theme="light"] .portrait .shade{background:linear-gradient(180deg,rgba(245,244,236,.05),rgba(120,110,70,.18));mix-blend-mode:multiply}
   html[data-theme="light"] .portrait .tint{opacity:.16}
   .portrait .arc{position:absolute;inset:0;pointer-events:none;z-index:2}
   .portrait:after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;
@@ -505,7 +507,7 @@
         </div>
         <div class="portrait" data-portrait>
           <img class="pimg" id="pimg" src="assets/portrait.jpg" alt="Yousef Elsayed" />
-          <canvas id="dots" aria-hidden="true"></canvas>
+          <span class="shade" aria-hidden="true"></span>
           <span class="screen" aria-hidden="true"></span>
           <span class="tint" aria-hidden="true"></span>
           <svg class="arc" viewBox="0 0 400 430" fill="none" aria-hidden="true">
@@ -612,103 +614,6 @@
     });
   }
 
-  /* ---------- halftone portrait (sampled from the photo) ---------- */
-  let drawDots = null, portraitProgress = 0;
-
-  function buildHalftone(){
-    const cv=document.getElementById('dots');
-    if(!cv) return;
-    const box=cv.parentElement;
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    const w=box.clientWidth, h=box.clientHeight;
-    if(!w||!h) return;
-    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
-    const ctx=cv.getContext('2d');
-    ctx.scale(dpr,dpr);
-    const step = isMobile ? 5.6 : 4.8;
-    let dots=[];
-
-    function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}}
-
-    function paint(progress){
-      ctx.clearRect(0,0,w,h);
-      if(progress>0.02 && dots.length>150) box.classList.add('halftone');
-      const n=Math.floor(dots.length*progress);
-      for(let i=0;i<n;i++){
-        const d=dots[i];
-        ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
-        ctx.fillStyle = d.lime ? 'rgba(201,226,101,'+d.a+')' : 'rgba(236,238,228,'+d.a+')';
-        ctx.fill();
-      }
-    }
-
-    // fallback: soft silhouette so the panel is never blank
-    function silhouette(){
-      const cols=Math.floor(w/step), rows=Math.floor(h/step);
-      const hx=w*0.5, hy=h*0.37, hrx=w*0.185, hry=h*0.225, st=h*0.615;
-      dots=[];
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-        const px=(x+.5)*step, py=(y+.5)*step;
-        const dx=(px-hx)/hrx, dy=(py-hy)/hry;
-        let on = dx*dx+dy*dy<=1;
-        if(!on && Math.abs(px-hx)<w*0.085 && py>hy && py<st+6) on=true;
-        if(!on && py>st){ const t=Math.min(1,(py-st)/(h*0.4)); if(Math.abs(px-hx)<w*0.155+t*w*0.30) on=true; }
-        if(!on) continue;
-        const light=Math.max(0,1-Math.hypot(px-(hx-hrx*0.6),py-(hy-hry*0.5))/(hrx*2.6));
-        const dens=(0.3+light*0.8)*Math.min(1,(h-py)/(h*0.12));
-        if(Math.random()>dens) continue;
-        dots.push({x:px,y:py,r:1.6*(0.5+dens),a:0.2+dens*0.75,lime:Math.random()<0.05});
-      }
-      shuffle(dots);
-      paint(reduced?1:portraitProgress);
-    }
-
-    const img=new Image();
-    img.decoding='async';
-    img.onload=function(){
-      const cols=Math.floor(w/step), rows=Math.floor(h/step);
-      const targetAR=w/h;
-      let sw=img.width, sh=img.height, sx=0, sy=0;
-      if(sw/sh > targetAR){ sw=sh*targetAR; sx=(img.width-sw)/2; }
-      else { sh=sw/targetAR; sy=(img.height-sh)*0.22; }
-      const zoom=1.0;
-      const ccx=sx+sw/2, ccy=sy+sh/2;
-      sw/=zoom; sh/=zoom;
-      sx=Math.max(0,Math.min(img.width-sw,ccx-sw/2));
-      sy=Math.max(0,Math.min(img.height-sh,ccy-sh/2));
-      const off=document.createElement('canvas');
-      off.width=cols; off.height=rows;
-      const o=off.getContext('2d',{willReadFrequently:true});
-      o.drawImage(img,sx,sy,sw,sh,0,0,cols,rows);
-      let data;
-      try{ data=o.getImageData(0,0,cols,rows).data; }catch(err){ silhouette(); return; }
-      dots=[];
-      for(let y=0;y<rows;y++){
-        for(let x=0;x<cols;x++){
-          const i=(y*cols+x)*4;
-          const lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
-          const dark=1-lum;
-          const mx=(x/cols-0.5)/0.42, my=(y/rows-0.44)/0.50;
-          const mask=Math.pow(Math.max(0,Math.min(1,1-(mx*mx+my*my))),1.5)*1.35;
-          const dens=Math.pow(lum,1.35)*mask*1.7;
-          if(dens<0.18) continue;
-          dots.push({
-            x:(x+.5)*step, y:(y+.5)*step,
-            r:(isMobile?1.55:1.75)*(0.25+Math.min(1,dens)*1.1),
-            a:Math.min(0.6,(0.12+dens*0.85)*0.48),
-            lime:Math.random()<0.03
-          });
-        }
-      }
-      shuffle(dots);
-      paint(reduced?1:portraitProgress);
-      if(typeof ScrollTrigger!=='undefined') ScrollTrigger.refresh();
-    };
-    img.onerror=silhouette;
-    img.src='assets/portrait.jpg';
-    return paint;
-  }
-  drawDots=buildHalftone();
 
   /* ---------- theme + language ---------- */
   const root=document.documentElement;
@@ -794,7 +699,6 @@
   function setTheme(t){
     root.setAttribute('data-theme',t);
     try{ localStorage.setItem('ye-theme',t); }catch(e){}
-    if(drawDots) drawDots(reduced?1:portraitProgress);
   }
 
   themeBtn.addEventListener('click',function(){
@@ -808,7 +712,6 @@
   if(!hasGSAP || reduced){
     document.getElementById('curtain').style.display='none';
     runCounters(document);
-    if(drawDots) drawDots(1);
     return;
   }
 
@@ -868,8 +771,8 @@
   /* ---------- portrait ---------- */
   const pimg=document.getElementById('pimg');
   if(pimg){
-    gsap.fromTo(pimg,{scale:1.14,opacity:.25,filter:'grayscale(1) contrast(.4) brightness(1.6)'},
-      {scale:1,opacity:1,filter:'grayscale(1) contrast(1.16) brightness(.92)',duration:1.6,ease:'power3.out',
+    gsap.fromTo(pimg,{scale:1.06,opacity:.35,filter:'grayscale(1) contrast(.55) brightness(1.45)'},
+      {scale:1,opacity:1,filter:'grayscale(1) contrast(1.06) brightness(1.02)',duration:1.6,ease:'power3.out',
        scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',toggleActions:'play none none reverse'}});
     if(!isMobile){
       gsap.to(pimg,{yPercent:-5,ease:'none',
@@ -953,17 +856,6 @@
     gsap.to(el,{yPercent:-14,ease:'none',
       scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
   });
-
-  /* ---------- portrait: dots converge out of noise ---------- */
-  if(drawDots){
-    const po={v:0};
-    gsap.to(po,{v:1,duration:1.5,ease:'power2.out',
-      scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',once:true},
-      onUpdate:()=>{ portraitProgress=po.v; drawDots(po.v);
-        const cv=document.getElementById('dots');
-        if(cv) cv.style.opacity=(1-0.72*po.v).toFixed(2);
-      }});
-  }
 
   /* ---------- chapter sweep (intro -> work -> about ...) ---------- */
   const SEC_LABELS={top:'INTRO',work:'WORK',about:'ABOUT',experience:'EXPERIENCE',skills:'SKILLS',contact:'CONTACT'};
