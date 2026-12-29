@@ -101,10 +101,11 @@
     mix-blend-mode:multiply}
 
   /* ---------- outro ---------- */
-  .outro{overflow:hidden}
-  .outro .signature{font-family:'YE Hand',"Segoe Script",cursive;font-weight:600;
-    font-size:clamp(58px,11vw,140px);line-height:.9;color:var(--lime);transform:rotate(-4deg);
-    display:block;margin:0 0 -6px -6px;opacity:.92;position:relative;z-index:0}
+  .outro{overflow:hidden;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
+  @media(max-width:820px){.outro{padding:96px 0 60px;min-height:auto}}
+  .outro .signature{font-family:'YE Hand',"Segoe Script","Bradley Hand",cursive;font-weight:600;
+    font-size:clamp(52px,8.4vw,118px);line-height:.92;color:var(--lime);transform:rotate(-4deg);
+    display:block;margin:0 0 10px -4px;opacity:.95;position:relative;z-index:0}
   .outro .wrap{position:relative;z-index:1}
   .outro-addr{display:flex;align-items:center;gap:12px;margin-top:56px;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.3em;
@@ -121,13 +122,11 @@
   #curtain .bar{position:absolute;bottom:0;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
   #curtain .bar i{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:left}
   #curtain .cwrap{display:grid;place-items:center;gap:20px}
-  #curtain .cname{position:relative;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--fg);height:16px}
-  #curtain .cname .ghost{visibility:hidden}
-  #curtain .cname .typed{position:absolute;left:0;top:0;display:flex;align-items:center;height:16px;white-space:pre}
-  #curtain .cname .caret{display:inline-block;width:6px;height:13px;background:var(--lime);margin-left:5px;
-    animation:cblink .85s steps(1,end) infinite}
-  @keyframes cblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  #curtain .sigwrap{position:relative;display:inline-block;margin-top:4px;transform:rotate(-4deg)}
+  #curtain .sig{display:block;font-family:'YE Hand',"Segoe Script","Bradley Hand",cursive;font-weight:600;
+    font-size:clamp(56px,8.6vw,112px);line-height:.95;color:var(--fg);clip-path:inset(0 100% 0 0)}
+  #curtain .nib{position:absolute;top:6%;left:0;width:2px;height:88%;background:var(--lime);
+    border-radius:2px;transform:translateX(-1px)}
 
   /* ---------- header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:120;transition:background .5s var(--ease),border-color .5s}
@@ -149,12 +148,14 @@
     font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
   .sideindex .count{color:var(--fg);font-variant-numeric:tabular-nums}
   .sideindex .count b{color:var(--lime)}
-  .arrows{display:flex;flex-direction:column;gap:8px}
-  .arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.02);
-    color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:border-color .3s,color .3s,background .3s}
-  .arrows button:hover{border-color:var(--lime);color:var(--lime)}
-  .scrollcue{display:flex;align-items:center;gap:8px;color:var(--muted)}
-  .scrollcue i{display:block;width:1px;height:26px;background:linear-gradient(var(--lime),transparent)}
+  .arrows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:999px;overflow:hidden;
+    background:rgba(16,23,37,.72);backdrop-filter:blur(8px)}
+  .arrows button{width:38px;height:33px;border:0;border-radius:0;background:transparent;color:var(--fg);
+    cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
+  .arrows button+button{border-top:1px solid var(--line)}
+  .arrows button:hover{background:rgba(201,226,101,.14);color:var(--lime)}
+  .sideindex{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  body.at-end .sideindex{opacity:0;transform:translateY(10px);pointer-events:none}
   @media(max-width:820px){.sideindex{right:14px;bottom:14px;gap:10px}.arrows button{width:30px;height:30px}}
 
   /* ---------- sections ---------- */
@@ -342,9 +343,9 @@
     <text x="12" y="28.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="20" font-weight="800" letter-spacing="-1" fill="#eceee4">Y</text>
     <text x="30" y="28.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="20" font-weight="800" letter-spacing="-1" fill="#c9e265">E</text>
   </svg>
-  <div class="cname">
-    <span class="ghost">YOUSSEF ELSAYED</span>
-    <span class="typed"><span id="cname-txt"></span><i class="caret"></i></span>
+  <div class="sigwrap">
+    <span class="sig">Yousef Elsayed</span>
+    <span class="nib" aria-hidden="true"></span>
   </div>
   </div>
   <div class="bar"><i></i></div>
@@ -396,7 +397,6 @@
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
-  <div class="scrollcue">Scroll <i></i></div>
 </div>
 
 <main id="top">
@@ -732,20 +732,19 @@
   }
 
   /* ---------- intro: the name types itself out, then the curtain lifts ---------- */
-  const NAME='YOUSSEF ELSAYED';
-  const HOLD=/(?:\?|&)intro=hold/.test(location.search);   /* screenshot/debug: freeze mid-type */
-  const nameEl=document.getElementById('cname-txt');
-  const typed={n:0};
+  const HOLD=/(?:\?|&)intro=hold/.test(location.search);   /* screenshot/debug: freeze mid-draw */
   const intro=gsap.timeline({paused:true});
   intro.from('#curtain .mono',{opacity:0,y:10,duration:.45,ease:'power2.out'})
-       .to(typed,{n:NAME.length,duration:NAME.length*0.048,ease:'none',
-         onUpdate:()=>{ if(nameEl) nameEl.textContent=NAME.slice(0,Math.round(typed.n)); }},'-=.15')
-       .to('#curtain .bar i',{scaleX:1,duration:.55,ease:'power2.inOut'},'+=.2')
+       .fromTo('#curtain .sig',{clipPath:'inset(0 100% 0 0)'},
+         {clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'power1.inOut'},'-=.1')
+       .fromTo('#curtain .nib',{left:'0%'},{left:'100%',duration:1.2,ease:'power1.inOut'},'<')
+       .to('#curtain .nib',{opacity:0,duration:.25},'-=.2')
+       .to('#curtain .bar i',{scaleX:1,duration:.5,ease:'power2.inOut'},'+=.1')
        .to('#curtain',{yPercent:-100,duration:.8,ease:'power4.inOut'},'+=.05')
        .set('#curtain',{display:'none'})
        .from('.hero .mask>span',{yPercent:112,duration:1.05,stagger:.09,ease:'power4.out'},'-=.45')
        .from('.hero [data-fade]',{y:26,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.7');
-  if(HOLD){ intro.seek(0.85,false); } else { intro.play(0); }
+  if(HOLD){ intro.seek(1.0,false); } else { intro.play(0); }
 
   /* ---------- header + progress ---------- */
   ScrollTrigger.create({start:40,onEnter:()=>document.getElementById('hdr').classList.add('solid'),
@@ -817,7 +816,10 @@
   const cur=document.getElementById('cur');
   secs.forEach((s,i)=>{
     ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',
-      onToggle:self=>{ if(self.isActive) cur.textContent=String(i+1).padStart(2,'0'); }});
+      onToggle:self=>{ if(self.isActive){
+        cur.textContent=String(i+1).padStart(2,'0');
+        document.body.classList.toggle('at-end',i===secs.length-1);
+      } }});
   });
   let idx=0;
   const goto=(dir)=>{
