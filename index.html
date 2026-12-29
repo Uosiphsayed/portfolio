@@ -65,18 +65,18 @@
     background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1px);background-size:3px 3px}
 
   /* ---------- drifting background field ---------- */
-  #field{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+  #field{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.62}
 
   /* ---------- cursor arrow ---------- */
-  #cur{position:fixed;left:0;top:0;width:34px;height:34px;z-index:200;pointer-events:none;display:none;
+  #cursor-arrow{position:fixed;left:0;top:0;width:34px;height:34px;z-index:200;pointer-events:none;display:none;
     will-change:transform;opacity:1;transition:opacity .3s}
-  #cur .k{position:absolute;inset:0;border-radius:999px;border:1px solid transparent;
+  #cursor-arrow .k{position:absolute;inset:0;border-radius:999px;border:1px solid transparent;
     transition:background .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease)}
-  #cur svg{position:absolute;inset:0;margin:auto;width:17px;height:17px;color:var(--lime);
+  #cursor-arrow svg{position:absolute;inset:0;margin:auto;width:17px;height:17px;color:var(--lime);
     transition:color .28s var(--ease);will-change:transform}
-  #cur.hot .k{background:var(--lime);border-color:var(--lime);transform:scale(1.5)}
-  #cur.hot svg{color:#101725}
-  html.cursor-on #cur{display:block}
+  #cursor-arrow.hot .k{background:var(--lime);border-color:var(--lime);transform:scale(1.5)}
+  #cursor-arrow.hot svg{color:#101725}
+  html.cursor-on #cursor-arrow{display:block}
   html.cursor-on body,html.cursor-on a,html.cursor-on button,html.cursor-on .proj{cursor:none}
   html.cursor-on input,html.cursor-on textarea,html.cursor-on select{cursor:auto}
 
@@ -308,7 +308,7 @@
   [dir="rtl"] .metrics{direction:rtl}
   [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
   @media (prefers-reduced-motion: reduce){
-    #cur,#sweep{display:none!important}
+    #cursor-arrow,#sweep{display:none!important}
     #curtain .cname .caret{animation:none}
     #field{opacity:.55}
   }
@@ -350,7 +350,7 @@
   <div class="bar"><i></i></div>
 </div>
 
-<div id="cur" aria-hidden="true">
+<div id="cursor-arrow" aria-hidden="true">
   <span class="k"></span>
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 L19 5 M9 5 h10 v10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
@@ -1047,7 +1047,7 @@
   (function initCursor(){
     if(reduced) return;
     if(!window.matchMedia('(pointer:fine)').matches) return;
-    const el=document.getElementById('cur');
+    const el=document.getElementById('cursor-arrow');
     if(!el) return;
     document.documentElement.classList.add('cursor-on');
     const svg=el.querySelector('svg');
