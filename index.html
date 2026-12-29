@@ -1135,19 +1135,18 @@ window.addEventListener('scroll',t,{passive:true});window.addEventListener('load
   const HOLD=/(?:\?|&)intro=hold/.test(location.search);   /* screenshot/debug: freeze the intro */
   const HOLD_AT=parseFloat((/[?&]t=([\d.]+)/.exec(location.search)||[])[1]||'0.9');
   const intro=gsap.timeline({paused:true});
-  /* the opening screen is a fast brand flash: gone at 0.6s, so the band intro is what people land on */
   intro.fromTo('#curtain .sig',{clipPath:'inset(0 100% 0 0)'},
-         {clipPath:'inset(0 0% 0 0)',duration:.26,ease:'power1.out'},0)
-       .to('#curtain .swoosh path',{strokeDashoffset:0,duration:.22,ease:'power2.out'},.1)
-       .to('#curtain .sigwrap',{top:'34%',left:'48%',duration:.2,ease:'power3.out'},.14)
-       .fromTo('#curtain .wordmark',{opacity:0,scale:.96},{opacity:1,scale:1,duration:.24,ease:'power3.out'},.12)
-       .from('#curtain .role',{opacity:0,y:8,duration:.18,ease:'power2.out'},.16)
-       .from('#curtain .socials',{opacity:0,y:10,duration:.18,ease:'power2.out'},.18)
-       .to('#curtain .bar i',{scaleX:1,duration:.24,ease:'power2.inOut'},.06)
-       .to('#curtain',{yPercent:-100,duration:.3,ease:'power3.inOut'},.3)
+         {clipPath:'inset(0 0% 0 0)',duration:.95,ease:'power1.inOut'},.08)
+       .to('#curtain .swoosh path',{strokeDashoffset:0,duration:.45,ease:'power2.inOut'},'-=.1')
+       .to('#curtain .sigwrap',{top:'31%',left:'47%',duration:.7,ease:'power3.inOut'},'+=.06')
+       .fromTo('#curtain .wordmark',{opacity:0,scale:.93},{opacity:1,scale:1,duration:.7,ease:'power3.out'},'-=.45')
+       .from('#curtain .role',{opacity:0,y:10,duration:.45,ease:'power2.out'},'-=.4')
+       .from('#curtain .socials',{opacity:0,y:12,duration:.4,ease:'power2.out'},'-=.35')
+       .to('#curtain .bar i',{scaleX:1,duration:.45,ease:'power2.inOut'},'-=.1')
+       .to('#curtain',{yPercent:-100,duration:.8,ease:'power4.inOut'},'+=.05')
        .set('#curtain',{display:'none'})
-       .from('.hero .mask>span',{yPercent:112,duration:.9,stagger:.07,ease:'power4.out'},.52)
-       .from('.hero [data-fade]',{y:22,opacity:0,duration:.7,stagger:.06,ease:'power3.out'},.5);
+       .from('.hero .mask>span',{yPercent:112,duration:1.05,stagger:.09,ease:'power4.out'},'-=.45')
+       .from('.hero [data-fade]',{y:26,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.7');
   if(HOLD){ intro.seek(HOLD_AT,false); } else { intro.play(0); }
 
   /* ---------- header + progress ---------- */
