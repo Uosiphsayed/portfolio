@@ -17,7 +17,14 @@
 }catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="preload" href="assets/caveat-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{
+    font-family:'YE Hand';
+    src:url(assets/caveat-sub.woff2) format('woff2');
+    font-weight:600;font-style:normal;font-display:swap;
+    unicode-range:U+0020-007E;
+  }
   :root{
     --chip-fg:#c5cddb;
     --header-bg:rgba(16,23,37,.85);
@@ -79,6 +86,35 @@
   #sweep .lbl{position:absolute;inset:0;display:grid;place-items:center;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.44em;
     text-transform:uppercase;color:var(--lime)}
+
+  /* ---------- connecting thread ---------- */
+  #thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  #thread path{stroke:rgba(201,226,101,.40)}
+  #threaddot{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:999px;background:var(--lime);
+    box-shadow:0 0 0 4px rgba(201,226,101,.12);pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
+  #threaddot.on{opacity:1}
+  @media(max-width:700px){#thread path{stroke:rgba(201,226,101,.26)}}
+
+  /* ---------- portrait halftone ---------- */
+  .portrait #dots{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .portrait .pimg{transition:opacity .8s var(--ease)}
+  .portrait.halftone .pimg{opacity:0}
+  .portrait.halftone .screen{opacity:0}
+
+  /* ---------- outro ---------- */
+  .outro{overflow:hidden}
+  .outro .signature{font-family:'YE Hand',"Segoe Script",cursive;font-weight:600;
+    font-size:clamp(58px,11vw,140px);line-height:.9;color:var(--lime);transform:rotate(-4deg);
+    display:block;margin:0 0 -6px -6px;opacity:.92;position:relative;z-index:0}
+  .outro .wrap{position:relative;z-index:1}
+  .outro-addr{display:flex;align-items:center;gap:12px;margin-top:56px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--muted)}
+  .outro-addr:before{content:"";width:9px;height:9px;background:var(--lime);display:block}
+  @media (prefers-reduced-motion: reduce){
+    #thread path{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+    #threaddot{display:none}
+  }
 
   /* ---------- curtain ---------- */
   #curtain{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center}
@@ -149,7 +185,9 @@
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
   @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:34px}}
-  .script{font-family:"Segoe Script","Bradley Hand",cursive;font-size:clamp(30px,3.4vw,44px);color:var(--lime);line-height:1;margin-bottom:6px;transform:rotate(-3deg);display:inline-block}
+  .script{font-family:'YE Hand',"Segoe Script","Bradley Hand",cursive;font-weight:600;
+    font-size:clamp(32px,3.6vw,48px);color:var(--lime);line-height:1;margin-bottom:8px;
+    transform:rotate(-3deg);display:inline-block}
   .sec-title{font-size:clamp(44px,6.6vw,88px);letter-spacing:-.045em}
   .about-copy p{color:var(--muted);font-size:clamp(15px,1.5vw,17px);max-width:520px}
   .portrait{position:relative;aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#141c29}
@@ -363,6 +401,12 @@
 
 <main id="top">
 
+  <svg id="thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path id="threadpath" d="M 12 -10 C 92 96, 2 206, 64 322 C 98 388, 6 452, 42 548 C 80 646, 2 716, 54 812 C 92 884, 18 942, 44 1010"
+      fill="none" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+  </svg>
+  <span id="threaddot" aria-hidden="true"></span>
+
   <!-- 01 hero -->
   <section class="hero" data-section>
     <div class="wrap">
@@ -384,8 +428,9 @@
   <!-- 02 work -->
   <section id="work" data-section>
     <div class="wrap">
+      <div class="script" data-fade>Selected work</div>
       <div class="workhead">
-        <h2 class="sec-title"><span class="mask"><span data-line>Work</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-line>Work<span class="lime">.</span></span></span></h2>
         <p data-fade>Four projects, each built end to end: raw file → cleaned model → analysis → something a manager could act on.</p>
       </div>
 
@@ -447,7 +492,7 @@
       <div class="about-grid">
         <div class="about-copy">
           <div class="script" data-fade>Hello!</div>
-          <h2 class="sec-title"><span class="mask"><span data-line>About</span></span></h2>
+          <h2 class="sec-title"><span class="mask"><span data-line>About<span class="lime">.</span></span></span></h2>
           <p data-fade style="margin-top:26px">
             I build the boring part first — the data model, the quality checks, the definitions — so the dashboard
             on top of it can be trusted. My work sits where software engineering meets analysis: schemas, SQL,
@@ -462,6 +507,7 @@
         </div>
         <div class="portrait" data-portrait>
           <img class="pimg" id="pimg" src="assets/portrait.jpg" alt="Yousef Elsayed" />
+          <canvas id="dots" aria-hidden="true"></canvas>
           <span class="screen" aria-hidden="true"></span>
           <span class="tint" aria-hidden="true"></span>
           <svg class="arc" viewBox="0 0 400 430" fill="none" aria-hidden="true">
@@ -481,7 +527,8 @@
   <!-- 04 experience -->
   <section id="experience" data-section>
     <div class="wrap">
-      <h2 class="sec-title" style="margin-bottom:44px"><span class="mask"><span data-line>Experience</span></span></h2>
+      <div class="script" data-fade>Career</div>
+      <h2 class="sec-title" style="margin-bottom:44px"><span class="mask"><span data-line>Experience<span class="lime">.</span></span></span></h2>
       <div class="timeline">
         <div class="draw" id="drawline"></div>
         <div class="job" data-fade>
@@ -501,7 +548,8 @@
   <!-- 05 skills -->
   <section id="skills" data-section>
     <div class="wrap">
-      <h2 class="sec-title" style="margin-bottom:44px"><span class="mask"><span data-line>Toolkit</span></span></h2>
+      <div class="script" data-fade>Day to day</div>
+      <h2 class="sec-title" style="margin-bottom:44px"><span class="mask"><span data-line>Toolkit<span class="lime">.</span></span></span></h2>
       <div class="grid3">
         <div class="skillcard" data-fade>
           <h4>Data</h4>
@@ -523,6 +571,7 @@
   <footer id="contact" data-section>
     <div class="wrap">
       <div class="script" data-fade>Let's talk</div>
+      <div class="signature" aria-hidden="true">Yousef Elsayed</div>
       <h2 class="big"><span class="mask"><span data-line>Looking for a <span class="lime">junior Data Analyst</span></span></span>
         <span class="mask"><span data-line>or BI Analyst role in Cairo.</span></span></h2>
       <div class="contact" data-fade>
@@ -530,6 +579,7 @@
         <a class="btn outline" href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">github.com/Uosiphsayed</a>
         <a class="btn outline" href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener">kaggle.com/jookks101</a>
       </div>
+      <div class="outro-addr">uosiphsayed.github.io</div>
       <div class="foot">
         <span>Yousef Elsayed · MUST · Computer Science · 2027</span>
         <span>Built with plain HTML, CSS and JavaScript.</span>
@@ -580,8 +630,11 @@
     const step = isMobile ? 5.6 : 4.8;
     let dots=[];
 
+    function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}}
+
     function paint(progress){
       ctx.clearRect(0,0,w,h);
+      if(progress>0.02 && dots.length>150) box.classList.add('halftone');
       const n=Math.floor(dots.length*progress);
       for(let i=0;i<n;i++){
         const d=dots[i];
@@ -608,6 +661,7 @@
         if(Math.random()>dens) continue;
         dots.push({x:px,y:py,r:1.6*(0.5+dens),a:0.2+dens*0.75,lime:Math.random()<0.05});
       }
+      shuffle(dots);
       paint(reduced?1:portraitProgress);
     }
 
@@ -648,6 +702,7 @@
           });
         }
       }
+      shuffle(dots);
       paint(reduced?1:portraitProgress);
       if(typeof ScrollTrigger!=='undefined') ScrollTrigger.refresh();
     };
@@ -655,7 +710,7 @@
     img.src='assets/portrait.jpg';
     return paint;
   }
-  drawDots=null;
+  drawDots=buildHalftone();
 
   /* ---------- theme + language ---------- */
   const root=document.documentElement;
@@ -674,10 +729,10 @@
     ['.hero .lede','طالب علوم حاسب في جامعة <bdi>MST</bdi>، أتخرج في <bdi>2027.</bdi> <bdi>Excel</bdi> و <bdi>SQL</bdi> و <bdi>Python</bdi> و <bdi>Power BI</bdi>.'],
     ['.cta a:nth-child(1)','استعرض الأعمال'],
     ['.cta a:nth-child(3)','راسلني'],
-    ['#work .sec-title .mask>span','الأعمال'],
+    ['#work .sec-title .mask>span','الأعمال<span class="lime">.</span>'],
     ['#work .workhead p','أربعة مشاريع، كل واحد مبني من البداية للنهاية: ملف خام ← نموذج نظيف ← تحليل ← شيء يقدر المدير يتصرف بناءً عليه.'],
-    ['#about .sec-title .mask>span','نبذة'],
-    ['.script',['أهلاً!','خلّينا نتكلم']],
+    ['#about .sec-title .mask>span','نبذة<span class="lime">.</span>'],
+    ['.script',['أعمال مختارة','أهلاً!','المسار المهني','يوم بيوم','خلّينا نتكلم']],
     ['.about-copy p','أبدأ بالجزء الممل أولاً — نموذج البيانات، وفحوص الجودة، والتعريفات — حتى يكون الداشبورد المبني فوقه جديراً بالثقة. شغلي في نقطة التقاء هندسة البرمجيات بالتحليل: مخططات، و <bdi>SQL</bdi>، وخطوط بيانات، وبعدها الرسم الذي يُتخذ عليه القرار.'],
     ['.stats .stat span',['طلب داخل نموذج نجمي','إيرادات جرى تحليلها','المعدل التراكمي · من العشرة الأوائل','مشاريع من البداية للنهاية']],
     ['.stack .proj:nth-child(1) .tag','المشروع الرئيسي · نمذجة بيانات'],
@@ -704,14 +759,14 @@
     ['.stack .proj:nth-child(4) .metrics li',['<b>7</b>جداول','<b>10</b>استعلامات مكتوبة','<b>1</b>مخطط <bdi>ERD</bdi>']],
     ['.stack .proj:nth-child(4) .repolink','افتح المستودع ←'],
     ['.stack .proj:nth-child(4) .chip',['<bdi>SQL Server</bdi>','<bdi>ERD</bdi>','قيود']],
-    ['#experience .sec-title .mask>span','الخبرة'],
+    ['#experience .sec-title .mask>span','الخبرة<span class="lime">.</span>'],
     ['.job:nth-of-type(1) h4','تدريب صيفي في CIB — البنك التجاري الدولي'],
     ['.job:nth-of-type(1) .meta','صيف 2025 · 3 أسابيع · أونلاين'],
     ['.job:nth-of-type(1) p','مسار الأعمال وعلوم البيانات والتواصل: إجراءات العمل المصرفي، وسيناريوهات قرار مبنية على البيانات، وعرض النتائج على جمهور غير تقني.'],
     ['.job:nth-of-type(2) h4','موقع المتحف المصري — نشاط طلابي في IEEE'],
     ['.job:nth-of-type(2) .meta','مشروع واجهات أمامية'],
     ['.job:nth-of-type(2) p','موقع متجاوب بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و <bdi>Bootstrap</bdi>، بتركيز على جودة الواجهة وسهولة الاستخدام.'],
-    ['#skills .sec-title .mask>span','الأدوات'],
+    ['#skills .sec-title .mask>span','الأدوات<span class="lime">.</span>'],
     ['.skillcard:nth-child(1) h4','بيانات'],
     ['.skillcard:nth-child(1) li',['<bdi>Excel</bdi> (<bdi>Power Query</bdi>، جداول محورية، داشبوردات)','<bdi>SQL</bdi> (ربط، <bdi>CTEs</bdi>، دوال نافذة)','<bdi>Python</bdi> (<bdi>pandas</bdi>، <bdi>NumPy</bdi>، <bdi>matplotlib</bdi>)','<bdi>Power BI</bdi>','تنظيف البيانات وفحوص الجودة']],
     ['.skillcard:nth-child(2) h4','نمذجة'],
@@ -789,7 +844,7 @@
        .set('#curtain',{display:'none'})
        .from('.hero .mask>span',{yPercent:112,duration:1.05,stagger:.09,ease:'power4.out'},'-=.45')
        .from('.hero [data-fade]',{y:26,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.7');
-  if(HOLD){ intro.seek(0.85); } else { intro.play(0); }
+  if(HOLD){ intro.seek(0.85,false); } else { intro.play(0); }
 
   /* ---------- header + progress ---------- */
   ScrollTrigger.create({start:40,onEnter:()=>document.getElementById('hdr').classList.add('solid'),
@@ -834,9 +889,9 @@
     const img=card.querySelector('img');
 
     gsap.fromTo(card,
-      {yPercent:12,clipPath:'inset(16% 0% 0% 0% round 20px)',opacity:0},
-      {yPercent:0,clipPath:'inset(0% 0% 0% 0% round 20px)',opacity:1,duration:1.15,ease:'power3.out',
-       scrollTrigger:{trigger:card,start:'top 92%',toggleActions:'play none none reverse'}});
+      {yPercent:16,rotate:i%2?1.4:-1.4,scale:.97,opacity:0},
+      {yPercent:0,rotate:0,scale:1,opacity:1,duration:1.1,ease:'power3.out',
+       scrollTrigger:{trigger:card,start:'top 94%',toggleActions:'play none none reverse'}});
 
     if(!isMobile){
       const tl=gsap.timeline({scrollTrigger:{trigger:card,start:'top 100px',end:'bottom 100px',scrub:.5}});
@@ -874,6 +929,40 @@
     const y=window.scrollY+window.innerHeight*0.45;
     secs.forEach((s,i)=>{ if(y>=s.offsetTop) idx=i; });
   }});
+
+  /* ---------- connecting thread: one line drawn as you scroll ---------- */
+  (function threadLine(){
+    const path=document.getElementById('threadpath');
+    const dot=document.getElementById('threaddot');
+    const mainEl=document.getElementById('top');
+    if(!path||!mainEl||reduced) return;
+    const L=path.getTotalLength();
+    path.style.strokeDasharray=L; path.style.strokeDashoffset=L;
+    ScrollTrigger.create({trigger:mainEl,start:'top top',end:'bottom bottom',scrub:.4,
+      onUpdate:self=>{
+        const p=self.progress;
+        path.style.strokeDashoffset=(L*(1-p)).toFixed(1);
+        if(dot){
+          const pt=path.getPointAtLength(L*p);
+          dot.style.transform='translate3d('+(pt.x/100*mainEl.clientWidth-3.5).toFixed(1)+'px,'+(pt.y/1000*mainEl.clientHeight-3.5).toFixed(1)+'px,0)';
+          dot.classList.toggle('on',p>0.005&&p<0.995);
+        }
+      }});
+  })();
+
+  /* ---------- floating captions drift ---------- */
+  gsap.utils.toArray('.script,.tagline,.outro-addr').forEach(el=>{
+    gsap.to(el,{yPercent:-14,ease:'none',
+      scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- portrait: dots converge out of noise ---------- */
+  if(drawDots){
+    const po={v:0};
+    gsap.to(po,{v:1,duration:1.5,ease:'power2.out',
+      scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',once:true},
+      onUpdate:()=>{ portraitProgress=po.v; drawDots(po.v); }});
+  }
 
   /* ---------- chapter sweep (intro -> work -> about ...) ---------- */
   const SEC_LABELS={top:'INTRO',work:'WORK',about:'ABOUT',experience:'EXPERIENCE',skills:'SKILLS',contact:'CONTACT'};
