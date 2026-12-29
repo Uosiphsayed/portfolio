@@ -68,18 +68,6 @@
   /* ---------- drifting background field ---------- */
   #field{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.62}
 
-  /* ---------- cursor arrow ---------- */
-  #cursor-arrow{position:fixed;left:0;top:0;width:34px;height:34px;z-index:200;pointer-events:none;display:none;
-    will-change:transform;opacity:1;transition:opacity .3s}
-  #cursor-arrow .k{position:absolute;inset:0;border-radius:999px;border:1px solid transparent;
-    transition:background .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease)}
-  #cursor-arrow svg{position:absolute;inset:0;margin:auto;width:17px;height:17px;color:var(--lime);
-    transition:color .28s var(--ease);will-change:transform}
-  #cursor-arrow.hot .k{background:var(--lime);border-color:var(--lime);transform:scale(1.5)}
-  #cursor-arrow.hot svg{color:#101725}
-  html.cursor-on #cursor-arrow{display:block}
-  html.cursor-on body,html.cursor-on a,html.cursor-on button,html.cursor-on .proj{cursor:none}
-  html.cursor-on input,html.cursor-on textarea,html.cursor-on select{cursor:auto}
 
   /* ---------- chapter sweep ---------- */
   #sweep{position:fixed;inset:0;z-index:280;pointer-events:none;display:none;background:var(--ink)}
@@ -149,9 +137,12 @@
   .mono{display:block;width:34px;height:34px;color:var(--fg)}
   .homelink{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);text-decoration:none;white-space:nowrap}
   .homelink:hover{color:var(--lime)}
-  .navlinks{display:flex;align-items:center;gap:30px}
-  .navlinks a{font-size:13.5px;color:var(--muted);letter-spacing:.01em;transition:color .3s}
+  .navlinks{display:flex;align-items:center;gap:10px}
+  .navlinks a{font-size:13.5px;color:var(--muted);letter-spacing:.01em;transition:color .3s,background-color .3s}
   .navlinks a:hover{color:var(--fg)}
+  .navlinks a:not(.pill){padding:8px 11px;border-radius:999px}
+  .navlinks a:not(.pill):hover{background:rgba(201,226,101,.10)}
+  .navlinks a.active{color:var(--lime);background:rgba(201,226,101,.14)}
   .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(201,226,101,.55);color:var(--lime);
     border-radius:999px;padding:9px 17px;font-size:13px;font-weight:600;transition:background .35s var(--ease),color .35s}
   .pill:hover{background:var(--lime);color:#0a0c07}
@@ -297,6 +288,8 @@
   html[data-theme="light"] .portrait{background:#fff}
   html[data-theme="light"] #curtain{background:var(--ink)}
   html[data-theme="light"] .arrows button{background:#fff}
+  html[data-theme="light"] .navlinks a:not(.pill):hover{background:rgba(77,102,15,.09)}
+  html[data-theme="light"] .navlinks a.active{background:rgba(77,102,15,.13)}
   html[data-theme="light"] .stat,html[data-theme="light"] .skillcard{background:#fff}
 
   /* ---------- header controls ---------- */
@@ -326,7 +319,7 @@
   [dir="rtl"] .metrics{direction:rtl}
   [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
   @media (prefers-reduced-motion: reduce){
-    #cursor-arrow,#sweep{display:none!important}
+    #sweep{display:none!important}
     #curtain .cname .caret{animation:none}
     #field{opacity:.55}
   }
@@ -367,17 +360,12 @@
     </div>
   </div>
   <div class="socials">
-    <a href="https://www.linkedin.com/in/youssef-elsayed-498b83369" target="_blank" rel="noopener">LinkedIn <span>&#8599;</span></a>
-    <a href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">GitHub <span>&#8599;</span></a>
-    <a href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener">Kaggle <span>&#8599;</span></a>
+    <a href="https://www.linkedin.com/in/youssef-elsayed-498b83369" target="_blank" rel="noopener">LinkedIn <span>&#8592;</span></a>
+    <a href="https://github.com/Uosiphsayed" target="_blank" rel="noopener">GitHub <span>&#8592;</span></a>
+    <a href="https://www.kaggle.com/jookks101" target="_blank" rel="noopener">Kaggle <span>&#8592;</span></a>
   </div>
   </div>
   <div class="bar"><i></i></div>
-</div>
-
-<div id="cursor-arrow" aria-hidden="true">
-  <span class="k"></span>
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 L19 5 M9 5 h10 v10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 
 <div id="sweep" aria-hidden="true"><i></i><span class="lbl"></span></div>
@@ -392,7 +380,7 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a class="pill" href="#contact">Let's talk
-          <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 L10 2 M4 2 h6 v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 6 H2.6 M5.6 2.9 L2.3 6 L5.6 9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <div class="tools">
           <button class="tbtn" id="themeBtn" aria-label="Switch colour theme" title="Light / dark">
@@ -460,7 +448,7 @@
             <h3><a href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">Supply Chain Performance &amp; Fulfillment</a></h3>
             <p>A flat, contradictory order export became a star schema: one fact table at order-line grain and four dimensions. The fact table carries a quality layer — KPI inclusion, negative quantities, missing shipping cost, impossible date sequences, conflicting duplicates — so bad rows are explained instead of silently dropped.</p>
             <ul class="metrics"><li><b>25,000</b>orders</li><li><b>33.3%</b>margin</li><li><b>96%</b>fulfillment</li><li><b>6</b>quality flags</li></ul>
-            <a class="repolink" href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">View the repo →</a>
+            <a class="repolink" href="https://github.com/Uosiphsayed/supply-chain-analytics" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Star schema</span><span class="chip">SQL</span><span class="chip">Pivot dashboard</span></div>
           </div>
           <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy"></div>
@@ -472,7 +460,7 @@
             <h3><a href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">Carrefour Retail Sales — cleaning &amp; EDA</a></h3>
             <p>Egyptian retail transactions with missing values, placeholder sentinels and negative prices. A naive sum of the export reports 826.8M EGP of revenue; after validation it is 43.2M. Every cleaning rule is written down, including the one that matters: placeholder values are excluded, never imputed. Then the questions a category manager actually asks.</p>
             <ul class="metrics"><li><b>19×</b>revenue overstated before cleaning</li><li><b>94.2%</b>of revenue from electronics</li><li><b>7</b>charts</li></ul>
-            <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo →</a>
+            <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
           </div>
           <div class="shot"><img src="assets/carrefour.png" alt="Carrefour revenue and units by category chart" loading="lazy"></div>
@@ -484,7 +472,7 @@
             <h3><a href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">Superstore Profitability</a></h3>
             <p>Sales were growing while profit stayed flat. The cause was discount: above 20% the business pays to sell. Two sub-categories carry almost all the loss, and one region runs on half the margin of the rest.</p>
             <ul class="metrics"><li><b>12.5%</b>margin</li><li><b>1,871</b>loss-making lines</li><li><b>−24.8%</b>margin at 31–50% discount</li></ul>
-            <a class="repolink" href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">View the repo →</a>
+            <a class="repolink" href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">Python</span></div>
           </div>
           <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy"></div>
@@ -496,7 +484,7 @@
             <h3><a href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">Hospital &amp; Company schemas</a></h3>
             <p>Seven-table hospital model with composite keys, a circular dependency resolved in the right order, and a filtered unique index for the ward supervisor. Plus a company schema and a set of BikeStores queries covering correlated subqueries and aggregate filters.</p>
             <ul class="metrics"><li><b>7</b>tables</li><li><b>10</b>written queries</li><li><b>1</b>ERD</li></ul>
-            <a class="repolink" href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">View the repo →</a>
+            <a class="repolink" href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">SQL Server</span><span class="chip">ERD</span><span class="chip">Constraints</span></div>
           </div>
           <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy"></div>
@@ -632,8 +620,7 @@
       </div>
       <div class="outro-addr">uosiphsayed.github.io</div>
       <div class="foot">
-        <span>Yousef Elsayed · MUST · Computer Science · 2027</span>
-        <span>Built with plain HTML, CSS and JavaScript.</span>
+        <span>Yousef Elsayed &middot; &copy; 2026</span>
       </div>
     </div>
   </footer>
@@ -676,7 +663,7 @@
     ['.navlinks a[href="#about"]','نبذة'],
     ['.navlinks a[href="#experience"]','الخبرة'],
     ['.navlinks a[href="#skills"]','المهارات'],
-    ['.pill','تواصل معي<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 2 L2 10 M2 4 v6 h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
+    ['.pill','تواصل معي<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 6 H2.6 M5.6 2.9 L2.3 6 L5.6 9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
     ['.scrollcue','انزل <i></i>'],
     ['.kicker','محلل بيانات · محلل ذكاء أعمال · محلل أعمال · متاح لوظائف المبتدئين'],
     ['.hero h1 .mask>span',['أحوّل تصديرات فوضوية','إلى <span class="lime">قرارات</span>','يمكن الدفاع عنها.']],
@@ -734,7 +721,7 @@
     ['.skillcard:nth-child(6) h4','الأدوات'],
     ['.skillcard:nth-child(6) li',['<bdi>Git</bdi>','<bdi>GitHub</bdi>','<bdi>Jupyter</bdi>','<bdi>VS Code</bdi>','<bdi>Google Colab</bdi>']],
     ['.big .mask>span',['أبحث عن دور <span class="lime">محلل بيانات مبتدئ،</span>','<span class="lime">محلل ذكاء أعمال أو محلل أعمال</span>.']],
-    ['.foot span',['يوسف السيد · <bdi>MUST</bdi> · علوم حاسب · <bdi>2027</bdi>','مبني بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript.</bdi>']]
+    ['.foot span',['يوسف السيد &middot; &copy; 2026']]
   ];
 
   function applyLang(lang){
@@ -776,6 +763,25 @@
   }
   forceTop();
   window.addEventListener('pageshow',function(){ forceTop(); });
+
+  /* ---------- the nav button carries the current section ---------- */
+  (function navSpy(){
+    const links=[...document.querySelectorAll('.navlinks a[href^="#"]')].filter(a=>!a.classList.contains('pill'));
+    if(!links.length) return;
+    const secs=[...document.querySelectorAll('[data-section]')];
+    let last='';
+    function spy(){
+      const y=window.scrollY+window.innerHeight*0.35;
+      let cur='';
+      secs.forEach(sec=>{ if(sec.offsetTop<=y) cur=sec.id; });
+      if(cur===last) return;
+      last=cur;
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+    }
+    window.addEventListener('scroll',spy,{passive:true});
+    window.addEventListener('resize',spy);
+    spy();
+  })();
   window.addEventListener('load',function(){
     forceTop();
     if(window.ScrollTrigger) ScrollTrigger.refresh();
@@ -1013,40 +1019,6 @@
     })(0);
     window.addEventListener('resize',size);
     window.addEventListener('mousemove',e=>{ pointer.x=e.clientX; pointer.y=e.clientY; },{passive:true});
-  })();
-
-  /* ---------- cursor arrow that travels with the pointer ---------- */
-  (function initCursor(){
-    if(reduced) return;
-    if(!window.matchMedia('(pointer:fine)').matches) return;
-    const el=document.getElementById('cursor-arrow');
-    if(!el) return;
-    document.documentElement.classList.add('cursor-on');
-    el.style.opacity=0;
-    const svg=el.querySelector('svg');
-    const hdr=document.getElementById('hdr');
-    let hdrBottom=0;
-    function measureHdr(){ hdrBottom = hdr ? hdr.getBoundingClientRect().bottom : 0; }
-    measureHdr();
-    window.addEventListener('resize',measureHdr);
-    window.addEventListener('scroll',measureHdr,{passive:true});
-    let tx=pointer.x,ty=pointer.y,cx=tx,cy=ty,lx=tx;
-    let moved=false;
-    window.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;
-      if(!moved){moved=true;}},{passive:true});
-    document.addEventListener('mouseleave',()=>{el.style.opacity=0;});
-    document.addEventListener('mouseenter',()=>{el.style.opacity=1;});
-    document.addEventListener('mouseover',e=>{ if(e.target.closest&&e.target.closest('a,button,.proj,[data-card]')) el.classList.add('hot'); });
-    document.addEventListener('mouseout',e=>{ if(e.target.closest&&e.target.closest('a,button,.proj,[data-card]')) el.classList.remove('hot'); });
-    (function tick(){
-      cx+=(tx-cx)*0.22; cy+=(ty-cy)*0.22;
-      const vx=cx-lx; lx=cx;
-      el.style.transform='translate3d('+(cx-17).toFixed(1)+'px,'+(cy-17).toFixed(1)+'px,0)';
-      const inHeader = (cy - 17) < (hdrBottom + 4);
-      el.style.opacity = (!moved || inHeader) ? 0 : 1;
-      if(svg) svg.style.transform='rotate('+Math.max(-14,Math.min(14,vx*0.5)).toFixed(1)+'deg)';
-      requestAnimationFrame(tick);
-    })();
   })();
 
   /* ---------- magnetic buttons ---------- */
