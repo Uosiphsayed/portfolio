@@ -7,6 +7,7 @@
 <meta name="description" content="Data analyst. Excel, SQL, Power BI, Python. Star-schema modelling, dashboards people act on." />
 <script>
 (function(){try{
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
   var t=localStorage.getItem('ye-theme')||'dark', l=localStorage.getItem('ye-lang')||'en';
   var q=new URLSearchParams(location.search);
   if(q.get('theme')) t=q.get('theme');
@@ -765,6 +766,21 @@
   });
   applyLang(root.getAttribute('lang')==='ar'?'ar':'en');
 
+  /* ---------- always open on the first slide ---------- */
+  function forceTop(){
+    if(location.hash) return;
+    window.scrollTo(0,0);
+    document.documentElement.scrollTop=0;
+    if(document.body) document.body.scrollTop=0;
+    if(window.__lenis) window.__lenis.scrollTo(0,{immediate:true});
+  }
+  forceTop();
+  window.addEventListener('pageshow',function(){ forceTop(); });
+  window.addEventListener('load',function(){
+    forceTop();
+    if(window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+
   if(!hasGSAP || reduced){
     document.getElementById('curtain').style.display='none';
     runCounters(document);
@@ -776,6 +792,8 @@
   let lenis=null;
   if(typeof window.Lenis!=='undefined'){
     lenis=new Lenis({duration:1.1,smoothWheel:true});
+    window.__lenis=lenis;
+    if(!location.hash) lenis.scrollTo(0,{immediate:true});
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add((t)=>lenis.raf(t*1000));
     gsap.ticker.lagSmoothing(0);
@@ -1006,10 +1024,16 @@
     document.documentElement.classList.add('cursor-on');
     el.style.opacity=0;
     const svg=el.querySelector('svg');
+    const hdr=document.getElementById('hdr');
+    let hdrBottom=0;
+    function measureHdr(){ hdrBottom = hdr ? hdr.getBoundingClientRect().bottom : 0; }
+    measureHdr();
+    window.addEventListener('resize',measureHdr);
+    window.addEventListener('scroll',measureHdr,{passive:true});
     let tx=pointer.x,ty=pointer.y,cx=tx,cy=ty,lx=tx;
     let moved=false;
     window.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;
-      if(!moved){moved=true;el.style.opacity=1;}},{passive:true});
+      if(!moved){moved=true;}},{passive:true});
     document.addEventListener('mouseleave',()=>{el.style.opacity=0;});
     document.addEventListener('mouseenter',()=>{el.style.opacity=1;});
     document.addEventListener('mouseover',e=>{ if(e.target.closest&&e.target.closest('a,button,.proj,[data-card]')) el.classList.add('hot'); });
@@ -1018,6 +1042,8 @@
       cx+=(tx-cx)*0.22; cy+=(ty-cy)*0.22;
       const vx=cx-lx; lx=cx;
       el.style.transform='translate3d('+(cx-17).toFixed(1)+'px,'+(cy-17).toFixed(1)+'px,0)';
+      const inHeader = (cy - 17) < (hdrBottom + 4);
+      el.style.opacity = (!moved || inHeader) ? 0 : 1;
       if(svg) svg.style.transform='rotate('+Math.max(-14,Math.min(14,vx*0.5)).toFixed(1)+'deg)';
       requestAnimationFrame(tick);
     })();
