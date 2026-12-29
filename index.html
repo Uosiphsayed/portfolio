@@ -153,13 +153,11 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
   .mono{display:block;width:34px;height:34px;color:var(--fg)}
   .homelink{display:inline-flex;align-items:center;color:var(--fg);text-decoration:none;white-space:nowrap}
-  .mono{height:25px;width:auto;display:block;overflow:visible}
-  .mono path{stroke-width:3.6;stroke-linecap:butt;stroke-linejoin:miter}
-  .mono-y{stroke:currentColor}
-  .mono-e{stroke:var(--lime)}
-  .mono-ghost path{stroke:currentColor;opacity:.16}
-  .homelink:hover .mono-e{stroke:var(--fg)}
-  .homelink:hover .mono-y{stroke:var(--lime)}
+  .mono{height:26px;width:auto;display:block;overflow:visible}
+  .mono-bg{fill:var(--lime);transition:fill .35s var(--ease),stroke .35s var(--ease)}
+  .mono-cut{stroke:var(--bg);stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;transition:stroke .35s var(--ease)}
+  .homelink:hover .mono-bg{fill:transparent;stroke:var(--lime);stroke-width:1.8}
+  .homelink:hover .mono-cut{stroke:var(--lime)}
   .navlinks{display:flex;align-items:center;gap:10px}
   .navlinks a{font-size:13.5px;color:var(--muted);letter-spacing:.01em;transition:color .3s,background-color .3s}
   .navlinks a:hover{color:var(--fg)}
@@ -474,10 +472,12 @@
   <div class="wrap">
     <div class="nav">
       <a href="#top" class="homelink" aria-label="Yousef Elsayed — home">
-        <svg class="mono" viewBox="0 0 40 32" fill="none" aria-hidden="true" focusable="false">
-          <g class="mono-ghost" transform="translate(1.8,2.2)"><path d="M2 6 12 17M22 6 12 17M12 17V26M26 6V26M26 6H35M26 16H32M26 26H35"/></g>
-          <path class="mono-y" d="M2 6 12 17M22 6 12 17M12 17V26"/>
-          <path class="mono-e" d="M26 6V26M26 6H35M26 16H32M26 26H35"/>
+        <svg class="mono" viewBox="0 0 26 26" fill="none" aria-hidden="true" focusable="false">
+          <rect class="mono-bg" x=".9" y=".9" width="24.2" height="24.2" rx="6"/>
+          <g class="mono-cut">
+            <path d="M4.2 6 8 10.6M11.8 6 8 10.6M8 10.6V20.4"/>
+            <path d="M14.6 6V20.4M14.6 6H21.2M14.6 13.2H19.4M14.6 20.4H21.2"/>
+          </g>
         </svg>
       </a>
       <nav class="navlinks">
