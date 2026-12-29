@@ -242,8 +242,8 @@
   .mq-intro.is-out .mq-band{transition:transform .34s cubic-bezier(.66,0,.9,.16)}
   .mq-intro.is-out .mq-a{transform:translate(-14vw,-52vh) rotate(-5deg)}
   .mq-intro.is-out .mq-b{transform:translate(14vw,52vh) rotate(5deg)}
-  .hero .kicker{transition:opacity .45s ease}
-  .hero.is-intro .kicker{opacity:0}
+  /* hidden, not faded: a faded start would become the value the page's own reveal animates to */
+  .hero.is-intro .kicker{visibility:hidden}
   html.reduced .mq-intro{display:none}
   @media (prefers-reduced-motion: reduce){ .mq-intro{display:none} }
   html[data-theme="light"] .mq-run span{color:rgba(20,26,20,.34)}
@@ -1584,6 +1584,7 @@ window.addEventListener('scroll',t,{passive:true});window.addEventListener('load
     if(done) return; done=true;
     el.classList.add('is-out');
     hero.classList.remove('is-intro');
+    kicker.style.opacity='';
     try{ sessionStorage.setItem('ye-band-intro','1'); }catch(e){}
     setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },420);
   }
