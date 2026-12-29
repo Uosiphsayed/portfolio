@@ -136,8 +136,14 @@
   header.solid{background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid rgba(36,42,29,.9)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
   .mono{display:block;width:34px;height:34px;color:var(--fg)}
-  .homelink{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);text-decoration:none;white-space:nowrap}
-  .homelink:hover{color:var(--lime)}
+  .homelink{display:inline-flex;align-items:center;color:var(--fg);text-decoration:none;white-space:nowrap}
+  .mono{height:23px;width:auto;display:block;overflow:visible}
+  .mono path{stroke-width:4.2;stroke-linecap:butt;stroke-linejoin:miter}
+  .mono-y{stroke:currentColor}
+  .mono-e{stroke:var(--lime)}
+  .mono-ghost path{stroke:currentColor;opacity:.16}
+  .homelink:hover .mono-e{stroke:var(--fg)}
+  .homelink:hover .mono-y{stroke:var(--lime)}
   .navlinks{display:flex;align-items:center;gap:10px}
   .navlinks a{font-size:13.5px;color:var(--muted);letter-spacing:.01em;transition:color .3s,background-color .3s}
   .navlinks a:hover{color:var(--fg)}
@@ -434,7 +440,13 @@
 <header id="hdr">
   <div class="wrap">
     <div class="nav">
-      <a href="#top" class="homelink" aria-label="Home">Yousef Elsayed</a>
+      <a href="#top" class="homelink" aria-label="Yousef Elsayed — home">
+        <svg class="mono" viewBox="0 0 40 32" fill="none" aria-hidden="true" focusable="false">
+          <g class="mono-ghost" transform="translate(2.4,2.6)"><path d="M2 5 14 17M26 5 14 17M14 17V27M23 5V27M23 5H35M23 16H32M23 27H35"/></g>
+          <path class="mono-y" d="M2 5 14 17M26 5 14 17M14 17V27"/>
+          <path class="mono-e" d="M23 5V27M23 5H35M23 16H32M23 27H35"/>
+        </svg>
+      </a>
       <nav class="navlinks">
         <a href="#work">Work</a>
         <a href="#about">About</a>
