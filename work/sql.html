@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hospital &amp; Company Schemas — case study · Yousef Elsayed</title>
+<meta name="description" content="A seven-table hospital schema with two circular dependencies resolved in order, a company schema with a mutual reference, and ten T-SQL queries against BikeStores." />
+<link rel="canonical" href="https://uosiphsayed.github.io/portfolio/work/sql.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Hospital &amp; Company Schemas — case study" />
+<meta property="og:description" content="Schema design in T-SQL: composite keys, filtered unique indexes, two circular dependencies resolved in order, and ten written queries." />
+<meta property="og:url" content="https://uosiphsayed.github.io/portfolio/work/sql.html" />
+<meta property="og:image" content="https://uosiphsayed.github.io/portfolio/assets/og/sql.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SQL schema design: a seven-table hospital model, composite keys and a filtered unique index." />
+<meta property="og:site_name" content="Yousef Elsayed" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hospital &amp; Company Schemas — case study" />
+<meta name="twitter:description" content="Schema design in T-SQL: composite keys, filtered unique indexes, two circular dependencies resolved in order, and ten written queries." />
+<meta name="twitter:image" content="https://uosiphsayed.github.io/portfolio/assets/og/sql.png" />
+<meta name="theme-color" content="#0d1014" />
+<script>
+(function(){try{
+  var t=localStorage.getItem('ye-theme')||'dark';
+  var q=new URLSearchParams(location.search);
+  if(q.get('theme')) t=q.get('theme');
+  document.documentElement.setAttribute('data-theme',t);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+}catch(e){}})();
+</script>
+<link rel="preload" href="../assets/caveat-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{
+    font-family:'YE Hand';
+    src:url(../assets/caveat-sub.woff2) format('woff2');
+    font-weight:600;font-style:normal;font-display:swap;
+    unicode-range:U+0020-007E;
+  }
+  :root{
+    --ink:#101725;--ink2:#161f2e;--panel:#1b2434;--line:#313c50;
+    --fg:#f3f6fb;--muted:#a3adbf;--lime:#c9e265;--lime-dim:#9fb14f;
+    --card-grad:linear-gradient(180deg,#1d2636,#141c29);
+    --max:1000px;--ease:cubic-bezier(.16,1,.3,1);
+  }
+  html[data-theme="light"]{
+    --ink:#f4f4ec;--ink2:#fbfbf4;--panel:#ffffff;--line:#dfe0d2;
+    --fg:#131711;--muted:#5b6152;--lime:#4d660f;--lime-dim:#6d8420;
+    --card-grad:linear-gradient(180deg,#ffffff,#f7f7ee);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--fg);overflow-x:hidden;line-height:1.55;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{margin:0;letter-spacing:-.035em;font-weight:800;line-height:1.02}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+
+  #bar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:50;transform:scaleX(0);transform-origin:left;
+    background:linear-gradient(90deg,rgba(201,226,101,.4),var(--lime))}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:color-mix(in srgb,var(--ink) 86%,transparent);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+  .mono{height:25px;width:auto;display:block;overflow:visible}
+  .mono path{stroke-width:3.6;stroke-linecap:butt;stroke-linejoin:miter}
+  .mono-y{stroke:currentColor}
+  .mono-e{stroke:var(--lime)}
+  .mono-ghost path{stroke:currentColor;opacity:.16}
+  .back{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:8px 15px;transition:.35s var(--ease)}
+  .back:hover{color:var(--lime);border-color:var(--lime)}
+  .back svg{width:12px;height:12px}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:84px;padding-bottom:20px}
+  .eyebrow{font-family:'YE Hand',cursive;font-size:22px;color:var(--lime);margin:0 0 18px}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim);font-weight:700}
+  h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.04em;max-width:16ch;margin:14px 0 22px}
+  h1 .lime{color:var(--lime)}
+  .mask{display:block;overflow:hidden}
+  .mask>span{display:block}
+  .lede{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:60ch;margin:0 0 34px}
+  .lede b{color:var(--fg);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 8px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+  .stat b{display:block;font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;line-height:1}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:7px}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}}
+  .heroshot{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ink2)}
+  .heroshot img{display:block;width:100%;height:auto}
+  .heroshot figcaption{font-size:12px;color:var(--muted);padding:11px 15px;border-top:1px solid var(--line)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .shead{display:flex;align-items:baseline;gap:14px;margin:0 0 26px}
+  .snum{font-size:11px;letter-spacing:.2em;color:var(--lime-dim);font-weight:700}
+  h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.035em}
+  h2 .lime{color:var(--lime)}
+  p{max-width:70ch}
+  .body p{font-size:16px;color:var(--muted);margin:0 0 18px}
+  .body p b,.body p strong{color:var(--fg);font-weight:600}
+  .pull{border-left:2px solid var(--lime);padding:4px 0 4px 18px;margin:26px 0;
+    font-size:clamp(17px,2vw,21px);color:var(--fg);letter-spacing:-.02em;max-width:62ch}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14px}
+  caption{caption-side:top;text-align:left;font-size:12px;color:var(--muted);padding-bottom:10px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-dim);font-weight:700}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr:hover{background:color-mix(in srgb,var(--panel) 55%,transparent)}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;padding:6px 4px 2px;background:var(--ink2)}
+  @media(max-width:640px){th,td{padding:9px 10px}table{font-size:13px}}
+
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card-grad);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{font-size:16px;margin:0 0 8px;letter-spacing:-.01em}
+  .card p{font-size:14px;color:var(--muted);margin:0}
+  .card .tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime-dim);font-weight:700;display:block;margin-bottom:9px}
+
+  pre.sql{margin:16px 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+    background:var(--ink2);overflow-x:auto;font-size:13px;line-height:1.7}
+  pre.sql code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg);white-space:pre}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:var(--lime)}
+  .body em{font-style:normal;color:var(--fg);font-weight:600}
+
+  .next{list-style:none;padding:0;margin:0;max-width:70ch}
+  .next li{position:relative;padding:0 0 14px 26px;color:var(--muted);font-size:15px}
+  .next li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:1px;background:var(--lime)}
+  .next li b{color:var(--fg);font-weight:600}
+
+  footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 60px}
+  .frow{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 20px;font-size:13.5px;
+    font-weight:600;transition:.35s var(--ease)}
+  .btn.solid{background:var(--lime);color:#0a0c07}
+  .btn.solid:hover{filter:brightness(1.08)}
+  .btn.outline{border:1px solid var(--line);color:var(--fg)}
+  .btn.outline:hover{border-color:var(--lime);color:var(--lime)}
+  .btn svg{width:12px;height:12px}
+  .fnote{font-size:12px;color:var(--muted)}
+
+  /* ---------- motion ---------- */
+  .rise{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rise.in{opacity:1;transform:none}
+  .mask>span{transform:translateY(112%);transition:transform 1s var(--ease)}
+  .ready .mask>span{transform:none}
+  .fade{opacity:0;transition:opacity 1s var(--ease) .15s}
+  .ready .fade{opacity:1}
+  html.reduced .rise,html.reduced .fade{opacity:1;transform:none;transition:none}
+  html.reduced .mask>span{transform:none;transition:none}
+  html.reduced{scroll-behavior:auto}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" aria-label="Yousef Elsayed — home">
+      <svg class="mono" viewBox="0 0 40 32" fill="none" aria-hidden="true" focusable="false">
+        <g class="mono-ghost" transform="translate(1.8,2.2)"><path d="M2 6 12 17M22 6 12 17M12 17V26M26 6V26M26 6H35M26 16H32M26 26H35"/></g>
+        <path class="mono-y" d="M2 6 12 17M22 6 12 17M12 17V26"/>
+        <path class="mono-e" d="M26 6V26M26 6H35M26 16H32M26 26H35"/>
+      </svg>
+    </a>
+    <a class="back" href="../index.html#work">
+      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 6 H2.6 M5.6 2.9 L2.3 6 L5.6 9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All work
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow fade">Case study</p>
+    <div class="kicker fade">Schema design &middot; SQL Server &middot; Constraints</div>
+
+    <h1>
+      <span class="mask"><span>Model it first.</span></span>
+      <span class="mask"><span>Then <span class="lime">query</span> it.</span></span>
+    </h1>
+    <p class="lede fade">Three exercises from a database course, kept because they test the two things an analyst interview actually asks for: can you model a schema, and can you query one. A seven-table hospital model, a company schema with a mutual dependency, and ten written queries against BikeStores. <b>The interesting part is not that they run. It is which constraints forced which order.</b></p>
+
+    <div class="stats fade">
+      <div class="stat"><b>7</b><span>tables in the hospital model</span></div>
+      <div class="stat"><b>10</b><span>written queries</span></div>
+      <div class="stat"><b>2</b><span>circular dependencies resolved</span></div>
+      <div class="stat"><b>9,000+</b><span>rows of seed data</span></div>
+    </div>
+
+    <figure class="heroshot rise">
+      <img src="../assets/sql-erd.png" alt="Entity relationship diagram of the hospital database: Patients, Admin, Drugs, Nurse, Wards, Consultant and Examine, with their keys and relationships" />
+      <figcaption>The seven-table hospital schema as built in SQL Server. <code>Examine</code> has no identifier of its own: its key is the pair of tables it joins.</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="shead rise"><span class="snum">01</span><h2>The model</h2></div>
+      <div class="body">
+        <p class="rise">Seven tables: <code>WARDS</code>, <code>CONSULTANT</code>, <code>Nurse</code>, <code>PATIENTS</code>, <code>Drugs</code>, <code>Examine</code> and <code>Admin</code>. Two of them carry no identifier of their own, because the relationship <em>is</em> the record: <code>Examine</code> is keyed on <code>(Patients_ID, Consultant_ID)</code>, so the same patient can be examined by many consultants and the same consultant by many patients, and no duplicate examination can exist.</p>
+        <p class="rise">The constraint that took the most thought is the ward supervisor. A ward has at most one supervising nurse, but not every ward has one &mdash; so a plain <code>UNIQUE</code> constraint is wrong, because it would allow only one ward to have no supervisor at all. SQL Server solves this with a filtered unique index: unique where a value exists, ignored where it does not.</p>
+        <pre class="sql rise"><code>CREATE UNIQUE INDEX UQ_WARDS_SUPERVISOR
+ON WARDS(Supervisor_Nurse_Number)
+WHERE Supervisor_Nurse_Number IS NOT NULL;</code></pre>
+        <p class="rise">Seed data follows the same logic. The inserts are ordered so that every foreign key has something to point at before the row that needs it exists.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead rise"><span class="snum">02</span><h2>Two circular dependencies</h2></div>
+      <div class="body">
+        <p class="rise"><b>Hospital.</b> <code>Nurse</code> belongs to a <code>WARDS</code> row, and <code>WARDS</code> names its supervising nurse. Neither table can be created with both foreign keys in place, because each waits on the other. The schema creates the tables first and adds the second relationship afterwards:</p>
+        <pre class="sql rise"><code>ALTER TABLE WARDS
+ADD CONSTRAINT FK_WARDS_SUPERVISOR
+FOREIGN KEY (Supervisor_Nurse_Number)
+REFERENCES Nurse(Number);</code></pre>
+        <p class="rise">The same pattern appears in the company schema, where <code>EMPLOYEE</code> references a department and <code>DEPARTMENT</code> references its manager, plus a <code>UNIQUE</code> constraint so one person cannot manage two departments at once. Both are the same lesson in a different costume: <b>a constraint that cannot be satisfied at creation has to be added as a second step,</b> and the order is part of the design, not an implementation detail.</p>
+        <p class="rise">One small honesty note: the original script had to drop a system-named constraint (<code>UQ__WARDS__4833D966F8BCB54A</code>) before adding the filtered index. Auto-generated constraint names are unstable across databases, which is exactly why the replacement index is named explicitly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead rise"><span class="snum">03</span><h2>The ten queries</h2></div>
+      <div class="body">
+        <p class="rise">Against the BikeStores sample database, with its real seed data rather than toy tables. The set walks from grouped aggregates to correlated subqueries, which is the order an interview tends to take:</p>
+        <ul class="next">
+          <li class="rise"><b>Grouped aggregates with a filter on the aggregate.</b> <code>GROUP BY</code> with <code>HAVING SUM(quantity) &gt; 100</code>, which is the step most people skip.</li>
+          <li class="rise"><b>Aggregates compared against subqueries.</b> Products priced above the average price, the cheapest and most expensive in one shape.</li>
+          <li class="rise"><b>A correlated subquery.</b> Products priced above the average of <em>their own category</em>, which needs the inner query to see the outer row:</li>
+        </ul>
+        <pre class="sql rise"><code>SELECT product_name, category_id, list_price
+FROM production.products AS a
+WHERE list_price &gt; (SELECT AVG(list_price)
+                    FROM production.products AS b
+                    WHERE b.category_id = a.category_id);</code></pre>
+        <ul class="next">
+          <li class="rise"><b><code>COUNT(DISTINCT ...)</code> inside a grouped query,</b> to count distinct orders per customer without collapsing the grouping.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead rise"><span class="snum">04</span><h2>What this is, and what it is not</h2></div>
+      <div class="body">
+        <p class="rise">This is coursework, not a production system. There is no scale story, no tuning, no migration history and no data beyond the seed rows, and it would be dishonest to present it as more. What it does show is the part that transfers: a schema whose keys encode the real relationships, constraints that make bad states impossible rather than merely discouraged, and the order of operations that lets a circular dependency exist at all.</p>
+        <p class="rise">Everything runs on T-SQL against SQL Server. The schema scripts come first, then the queries, in that order, because the queries assume the constraints are already doing their job.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <a class="btn solid" href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">View the repo <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 6 H2.6 M5.6 2.9 L2.3 6 L5.6 9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn outline" href="../index.html#work">Back to all work</a>
+    <span class="fnote">Yousef Elsayed · 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = document.documentElement.classList.contains('reduced');
+  // page enter
+  requestAnimationFrame(function(){ document.body.classList.add('ready'); });
+
+  // progress bar
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // reveals
+  var items = [].slice.call(document.querySelectorAll('.rise'));
+  if(reduced || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var el = e.target;
+        var sibs = [].slice.call(el.parentElement.children).filter(function(n){ return n.classList.contains('rise'); });
+        var i = Math.max(0, sibs.indexOf(el));
+        el.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.12});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
