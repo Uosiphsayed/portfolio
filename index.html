@@ -695,7 +695,7 @@
           dots.push({
             x:(x+.5)*step, y:(y+.5)*step,
             r:(isMobile?1.55:1.75)*(0.25+Math.min(1,dens)*1.1),
-            a:Math.min(0.72,(0.12+dens*0.85)*0.62),
+            a:Math.min(0.6,(0.12+dens*0.85)*0.48),
             lime:Math.random()<0.03
           });
         }
@@ -869,7 +869,7 @@
   const pimg=document.getElementById('pimg');
   if(pimg){
     gsap.fromTo(pimg,{scale:1.14,opacity:.25,filter:'grayscale(1) contrast(.4) brightness(1.6)'},
-      {scale:1,opacity:1,filter:'grayscale(1) contrast(1.12) brightness(.95)',duration:1.6,ease:'power3.out',
+      {scale:1,opacity:1,filter:'grayscale(1) contrast(1.16) brightness(.92)',duration:1.6,ease:'power3.out',
        scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',toggleActions:'play none none reverse'}});
     if(!isMobile){
       gsap.to(pimg,{yPercent:-5,ease:'none',
@@ -961,7 +961,7 @@
       scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',once:true},
       onUpdate:()=>{ portraitProgress=po.v; drawDots(po.v);
         const cv=document.getElementById('dots');
-        if(cv) cv.style.opacity=(1-0.62*po.v).toFixed(2);
+        if(cv) cv.style.opacity=(1-0.72*po.v).toFixed(2);
       }});
   }
 
