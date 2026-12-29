@@ -251,9 +251,9 @@
   .workhead p{color:var(--muted);max-width:520px;font-size:15px;margin:0}
   .stack{display:grid;gap:22px}
   /* ---------- work strip ---------- */
-  .strip{--cw:min(760px,88vw);position:relative}
+  .strip{--cw:min(900px,92vw);position:relative}
   .strip-pin{position:relative}
-  .strip-pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:18px 0}
+  .strip-pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:78px 0 18px;box-sizing:border-box}
   .strip-vp{overflow:hidden;padding:10px 0 4px}
   .strip-vp:focus-visible{outline:1px solid var(--lime-dim);outline-offset:6px;border-radius:24px}
   .strip-track{display:flex;gap:26px;align-items:stretch;width:max-content;will-change:transform;
@@ -280,10 +280,11 @@
   html.reduced .strip-pin-inner{position:static;min-height:0;display:block;padding:0}
   .proj{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1.12fr;border:1px solid var(--line);border-radius:20px;
     overflow:hidden;background:var(--card-grad);box-shadow:0 40px 90px -60px rgba(0,0,0,.9)}
-  .proj .body{padding:34px}
+  .proj .body{padding:26px 30px}
   .proj .shot{position:relative;border-left:1px solid var(--line);background:var(--ink);overflow:hidden;min-height:100%}
   .proj .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-  @media(max-width:900px){.proj{grid-template-columns:1fr;position:static}.proj .shot{border-left:0;border-top:1px solid var(--line);aspect-ratio:16/10;min-height:0}}
+  @media(max-width:900px){.proj{grid-template-columns:1fr;position:static}.proj .shot{border-left:0;border-top:1px solid var(--line);aspect-ratio:16/10;min-height:0}
+    .strip-pin-inner{position:static;min-height:0;display:block;padding:0}}
   .tag{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim)}
   .proj h3{font-size:clamp(22px,2.4vw,30px);margin:12px 0 14px}
   .proj h3 a{background-image:linear-gradient(var(--lime),var(--lime));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .5s var(--ease)}
@@ -583,7 +584,7 @@
             </div>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Star schema</span><span class="chip">SQL</span><span class="chip">Pivot dashboard</span></div>
           </div>
-          <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy"></div>
+          <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy" style="object-position:24% 0%"></div>
         </article>
 
         <article class="proj" data-card>
@@ -595,7 +596,7 @@
             <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
           </div>
-          <div class="shot"><img src="assets/carrefour.png" alt="Carrefour revenue and units by category chart" loading="lazy"></div>
+          <div class="shot"><img src="assets/carrefour.png" alt="Carrefour revenue and units by category chart" loading="lazy" style="object-position:50% 30%"></div>
         </article>
 
         <article class="proj" data-card>
@@ -607,7 +608,7 @@
             <a class="repolink" href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">Python</span></div>
           </div>
-          <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy"></div>
+          <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy" style="object-position:40% 20%"></div>
         </article>
 
         <article class="proj" data-card>
@@ -619,7 +620,7 @@
             <a class="repolink" href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">SQL Server</span><span class="chip">ERD</span><span class="chip">Constraints</span></div>
           </div>
-          <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy"></div>
+          <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy" style="object-position:50% 50%"></div>
         </article>
           </div>
         </div>
@@ -1053,7 +1054,8 @@
     const prevBtn=strip.querySelector('[data-strip-prev]');
     const nextBtn=strip.querySelector('[data-strip-next]');
     const reduce=document.documentElement.classList.contains('reduced')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scrollMode=!!pin&&!reduce;
+    const wide=()=>window.matchMedia('(min-width:901px)').matches;
+    const scrollMode=()=>!!pin&&!reduce&&wide();
     let i=0,x=0,drag=false,startX=0,baseX=0,moved=0,startT=0,raf=0;
 
     const gapPx=()=>parseFloat(getComputedStyle(track).columnGap)||26;
@@ -1083,7 +1085,7 @@
     function pinRange(){ return Math.max(1,pin.offsetHeight-window.innerHeight); }
     function progress(){ return Math.max(0,Math.min(1,(window.scrollY-pinTop())/pinRange())); }
     function sync(){
-      if(!scrollMode||drag) return;
+      if(!scrollMode()||drag) return;
       const p=progress();
       x=Math.round((vpW()-cardW())/2-p*travel());
       track.style.transition='none';
@@ -1093,7 +1095,7 @@
     }
     function go(n,animate){
       n=Math.max(0,Math.min(last,n));
-      if(scrollMode){
+      if(scrollMode()){
         i=n; ui();
         const top=pinTop()+(last?n/last:0)*pinRange();
         window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});
@@ -1103,12 +1105,12 @@
     }
     function measure(){
       if(!pin) return;
-      if(!scrollMode){ pin.style.height=''; return; }
+      if(!scrollMode()){ pin.style.height=''; return; }
       pin.style.height=(window.innerHeight+travel())+'px';
       sync();
     }
     function onScroll(){
-      if(!scrollMode||raf) return;
+      if(!scrollMode()||raf) return;
       raf=requestAnimationFrame(()=>{raf=0;sync();});
     }
 
