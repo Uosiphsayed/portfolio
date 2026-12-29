@@ -252,6 +252,8 @@
   .stack{display:grid;gap:22px}
   /* ---------- work strip ---------- */
   .strip{--cw:min(760px,88vw);position:relative}
+  .strip-pin{position:relative}
+  .strip-pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:18px 0}
   .strip-vp{overflow:hidden;padding:10px 0 4px}
   .strip-vp:focus-visible{outline:1px solid var(--lime-dim);outline-offset:6px;border-radius:24px}
   .strip-track{display:flex;gap:26px;align-items:stretch;width:max-content;will-change:transform;
@@ -260,7 +262,6 @@
   .strip-track .proj{flex:0 0 var(--cw);width:var(--cw);position:static;
     opacity:.32;transition:opacity .6s var(--ease)}
   .strip-track .proj.is-active{opacity:1}
-  .strip-track .proj .shot img{max-height:270px;object-fit:contain}
   .strip-ui{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
   .strip-count{font-size:13px;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
   .strip-count b{color:var(--fg);font-weight:600}
@@ -274,13 +275,15 @@
   @media(max-width:640px){.strip-hint{display:none}}
   [dir="rtl"] .strip-track{direction:ltr}
   [dir="rtl"] .strip-track .proj{direction:rtl}
-  @media (prefers-reduced-motion: reduce){.strip-track .proj{opacity:1}}
-  .proj{position:sticky;top:96px;display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);border-radius:20px;
+  @media (prefers-reduced-motion: reduce){.strip-track .proj{opacity:1}
+    .strip-pin-inner{position:static;min-height:0;display:block;padding:0}}
+  html.reduced .strip-pin-inner{position:static;min-height:0;display:block;padding:0}
+  .proj{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1.12fr;border:1px solid var(--line);border-radius:20px;
     overflow:hidden;background:var(--card-grad);box-shadow:0 40px 90px -60px rgba(0,0,0,.9)}
   .proj .body{padding:34px}
-  .proj .shot{position:relative;border-left:1px solid var(--line);background:var(--ink);display:grid;place-items:center;padding:16px;overflow:hidden}
-  .proj .shot img{width:100%;height:auto;border-radius:10px;display:block}
-  @media(max-width:900px){.proj{grid-template-columns:1fr;position:static}.proj .shot{border-left:0;border-top:1px solid var(--line)}}
+  .proj .shot{position:relative;border-left:1px solid var(--line);background:var(--ink);overflow:hidden;min-height:100%}
+  .proj .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  @media(max-width:900px){.proj{grid-template-columns:1fr;position:static}.proj .shot{border-left:0;border-top:1px solid var(--line);aspect-ratio:16/10;min-height:0}}
   .tag{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim)}
   .proj h3{font-size:clamp(22px,2.4vw,30px);margin:12px 0 14px}
   .proj h3 a{background-image:linear-gradient(var(--lime),var(--lime));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .5s var(--ease)}
@@ -560,6 +563,11 @@
         <p data-fade>Four projects, each built end to end: raw file → cleaned model → analysis → something a manager could act on.</p>
       </div>
 
+    </div>
+
+    <div class="strip-pin" data-strip-pin>
+      <div class="strip-pin-inner">
+        <div class="wrap">
       <div class="strip" data-strip>
         <div class="strip-vp">
           <div class="stack strip-track">
@@ -622,6 +630,8 @@
             <button class="sbtn" type="button" data-strip-prev aria-label="Previous project">&#8592;</button>
             <button class="sbtn" type="button" data-strip-next aria-label="Next project">&#8594;</button>
           </div>
+        </div>
+      </div>
         </div>
       </div>
     </div>
@@ -1029,10 +1039,11 @@
     }
   }
 
-  /* ---------- work strip: drag, snap, arrows ---------- */
+  /* ---------- work strip: scroll-driven travel, drag, snap, arrows ---------- */
   (function(){
     const strip=document.querySelector('[data-strip]');
     if(!strip) return;
+    const pin=document.querySelector('[data-strip-pin]');
     const vp=strip.querySelector('.strip-vp');
     const track=strip.querySelector('.stack');
     const cards=[...track.querySelectorAll('[data-card]')];
@@ -1041,27 +1052,64 @@
     const tEl=strip.querySelector('[data-strip-total]');
     const prevBtn=strip.querySelector('[data-strip-prev]');
     const nextBtn=strip.querySelector('[data-strip-next]');
-    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let i=0,x=0,drag=false,startX=0,baseX=0,moved=0,startT=0;
+    const reduce=document.documentElement.classList.contains('reduced')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollMode=!!pin&&!reduce;
+    let i=0,x=0,drag=false,startX=0,baseX=0,moved=0,startT=0,raf=0;
 
     const gapPx=()=>parseFloat(getComputedStyle(track).columnGap)||26;
     const cardW=()=>cards[0].getBoundingClientRect().width;
     const vpW=()=>vp.clientWidth;
-    const xFor=n=>Math.round((vpW()-cardW())/2-n*(cardW()+gapPx()));
+    const step=()=>cardW()+gapPx();
+    const travel=()=>Math.max(0,(cards.length-1)*step());
+    const xFor=n=>Math.round((vpW()-cardW())/2-n*step());
+    const last=cards.length-1;
 
-    function place(animate){
-      track.style.transition=(animate&&!reduce)?'transform .72s cubic-bezier(.22,1,.36,1)':'none';
-      track.style.transform='translate3d('+x+'px,0,0)';
+    function ui(){
       cards.forEach((c,n)=>c.classList.toggle('is-active',n===i));
       if(iEl) iEl.textContent=String(i+1).padStart(2,'0');
       if(tEl) tEl.textContent=String(cards.length).padStart(2,'0');
       if(prevBtn) prevBtn.disabled=(i===0);
-      if(nextBtn) nextBtn.disabled=(i===cards.length-1);
+      if(nextBtn) nextBtn.disabled=(i===last);
+    }
+    function paint(animate){
+      track.style.transition=(animate&&!reduce)?'transform .72s cubic-bezier(.22,1,.36,1)':'none';
+      track.style.transform='translate3d('+x+'px,0,0)';
+      ui();
+    }
+
+    /* the page's scroll through the pin is the single source of truth:
+       it maps 1:1 onto the strip's horizontal travel */
+    function pinTop(){ return pin.getBoundingClientRect().top+window.scrollY; }
+    function pinRange(){ return Math.max(1,pin.offsetHeight-window.innerHeight); }
+    function progress(){ return Math.max(0,Math.min(1,(window.scrollY-pinTop())/pinRange())); }
+    function sync(){
+      if(!scrollMode||drag) return;
+      const p=progress();
+      x=Math.round((vpW()-cardW())/2-p*travel());
+      track.style.transition='none';
+      track.style.transform='translate3d('+x+'px,0,0)';
+      const n=Math.round(p*last);
+      if(n!==i){ i=n; ui(); }
     }
     function go(n,animate){
-      i=Math.max(0,Math.min(cards.length-1,n));
-      x=xFor(i);
-      place(animate!==false);
+      n=Math.max(0,Math.min(last,n));
+      if(scrollMode){
+        i=n; ui();
+        const top=pinTop()+(last?n/last:0)*pinRange();
+        window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});
+        return;
+      }
+      i=n; x=xFor(i); paint(animate!==false);
+    }
+    function measure(){
+      if(!pin) return;
+      if(!scrollMode){ pin.style.height=''; return; }
+      pin.style.height=(window.innerHeight+travel())+'px';
+      sync();
+    }
+    function onScroll(){
+      if(!scrollMode||raf) return;
+      raf=requestAnimationFrame(()=>{raf=0;sync();});
     }
 
     if(prevBtn) prevBtn.addEventListener('click',()=>go(i-1));
@@ -1070,6 +1118,7 @@
     vp.addEventListener('pointerdown',e=>{
       if(e.pointerType==='mouse'&&e.button!==0) return;
       drag=true; moved=0; startX=e.clientX; baseX=x; startT=Date.now();
+      track.style.transition='none';
       track.classList.add('dragging');
       try{vp.setPointerCapture(e.pointerId);}catch(err){}
     });
@@ -1077,7 +1126,7 @@
       if(!drag) return;
       const dx=e.clientX-startX;
       if(Math.abs(dx)>moved) moved=Math.abs(dx);
-      x=baseX+dx; place(false);
+      x=baseX+dx; paint(false);
     });
     function endDrag(e){
       if(!drag) return;
@@ -1103,15 +1152,17 @@
       if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go(i+1);}
       else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(i-1);}
       else if(e.key==='Home'){e.preventDefault();go(0);}
-      else if(e.key==='End'){e.preventDefault();go(cards.length-1);}
+      else if(e.key==='End'){e.preventDefault();go(last);}
     });
 
     let rt;
-    window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{go(i,false);if(window.ScrollTrigger)ScrollTrigger.refresh();},140);});
+    function remeasure(){ measure(); go(i,false); }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{remeasure();if(window.ScrollTrigger)ScrollTrigger.refresh();},140);});
 
-    go(0,false);
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>go(i,false));
-    window.addEventListener('load',()=>go(i,false));
+    measure(); paint(false);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(remeasure);
+    window.addEventListener('load',remeasure);
     gsap.from(strip,{opacity:0,y:36,duration:1,ease:'power3.out',
       scrollTrigger:{trigger:strip,start:'top 88%',toggleActions:'play none none reverse'}});
   })();
