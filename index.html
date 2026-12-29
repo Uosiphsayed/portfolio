@@ -96,10 +96,8 @@
   @media(max-width:700px){#thread path{stroke:rgba(201,226,101,.26)}}
 
   /* ---------- portrait halftone ---------- */
-  .portrait #dots{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-  .portrait .pimg{transition:opacity .8s var(--ease)}
-  .portrait.halftone .pimg{opacity:0}
-  .portrait.halftone .screen{opacity:0}
+  .portrait #dots{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+    transition:opacity .9s var(--ease)}
 
   /* ---------- outro ---------- */
   .outro{overflow:hidden}
@@ -691,13 +689,13 @@
           const lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
           const dark=1-lum;
           const mx=(x/cols-0.5)/0.42, my=(y/rows-0.44)/0.50;
-          const mask=Math.max(0,Math.min(1,(1-(mx*mx+my*my))*2.2));
+          const mask=Math.pow(Math.max(0,Math.min(1,1-(mx*mx+my*my))),1.5)*1.35;
           const dens=Math.pow(lum,1.35)*mask*1.7;
-          if(dens<0.10) continue;
+          if(dens<0.18) continue;
           dots.push({
             x:(x+.5)*step, y:(y+.5)*step,
             r:(isMobile?1.55:1.75)*(0.25+Math.min(1,dens)*1.1),
-            a:Math.min(1,0.14+dens*1.15),
+            a:Math.min(0.72,(0.12+dens*0.85)*0.62),
             lime:Math.random()<0.03
           });
         }
@@ -870,8 +868,8 @@
   /* ---------- portrait ---------- */
   const pimg=document.getElementById('pimg');
   if(pimg){
-    gsap.fromTo(pimg,{scale:1.14,filter:'grayscale(1) contrast(.4) brightness(1.6)'},
-      {scale:1,filter:'grayscale(1) contrast(1.12) brightness(.95)',duration:1.6,ease:'power3.out',
+    gsap.fromTo(pimg,{scale:1.14,opacity:.25,filter:'grayscale(1) contrast(.4) brightness(1.6)'},
+      {scale:1,opacity:1,filter:'grayscale(1) contrast(1.12) brightness(.95)',duration:1.6,ease:'power3.out',
        scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',toggleActions:'play none none reverse'}});
     if(!isMobile){
       gsap.to(pimg,{yPercent:-5,ease:'none',
@@ -961,7 +959,10 @@
     const po={v:0};
     gsap.to(po,{v:1,duration:1.5,ease:'power2.out',
       scrollTrigger:{trigger:'[data-portrait]',start:'top 82%',once:true},
-      onUpdate:()=>{ portraitProgress=po.v; drawDots(po.v); }});
+      onUpdate:()=>{ portraitProgress=po.v; drawDots(po.v);
+        const cv=document.getElementById('dots');
+        if(cv) cv.style.opacity=(1-0.62*po.v).toFixed(2);
+      }});
   }
 
   /* ---------- chapter sweep (intro -> work -> about ...) ---------- */
@@ -1050,9 +1051,12 @@
     const el=document.getElementById('cursor-arrow');
     if(!el) return;
     document.documentElement.classList.add('cursor-on');
+    el.style.opacity=0;
     const svg=el.querySelector('svg');
     let tx=pointer.x,ty=pointer.y,cx=tx,cy=ty,lx=tx;
-    window.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+    let moved=false;
+    window.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;
+      if(!moved){moved=true;el.style.opacity=1;}},{passive:true});
     document.addEventListener('mouseleave',()=>{el.style.opacity=0;});
     document.addEventListener('mouseenter',()=>{el.style.opacity=1;});
     document.addEventListener('mouseover',e=>{ if(e.target.closest&&e.target.closest('a,button,.proj,[data-card]')) el.classList.add('hot'); });
