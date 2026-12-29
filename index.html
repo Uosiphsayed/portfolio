@@ -169,7 +169,17 @@
   /* ---------- sections ---------- */
   main{position:relative;z-index:1}
   section{position:relative;padding:120px 0}
-  .hero{min-height:100svh;display:flex;align-items:center;padding-top:96px}
+  .hero{min-height:100svh;display:flex;align-items:center;padding-top:96px;position:relative;overflow:hidden}
+  .hero .wrap{width:100%;position:relative;z-index:1}
+  .hero-art{position:absolute;top:50%;right:-7%;transform:translateY(-50%);width:min(46vw,640px);z-index:0;
+    pointer-events:none;opacity:.62}
+  .hero-art-in{animation:artDrift 52s ease-in-out infinite alternate;will-change:transform}
+  .hero-art svg{display:block;width:100%;height:auto}
+  @keyframes artDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16px,-26px,0)}}
+  @media(max-width:900px){
+    .hero-art{width:94vw;right:-34%;top:46%;opacity:.34}
+  }
+  @media (prefers-reduced-motion: reduce){ .hero-art-in{animation:none} }
   .kicker{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
   .kicker:before{content:"";width:44px;height:1px;background:var(--lime)}
   h1{font-size:clamp(44px,7.2vw,96px);letter-spacing:-.045em}
@@ -416,6 +426,44 @@
 
   <!-- 01 hero -->
   <section class="hero" data-section>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-art-in">
+      <svg viewBox="0 0 620 620" fill="none">
+        <g stroke="rgba(201,226,101,.20)" stroke-width="1" stroke-linecap="round">
+          <path d="M310 310 L138 168"/><path d="M310 310 L482 168"/>
+          <path d="M310 310 L138 452"/><path d="M310 310 L482 452"/>
+          <path d="M310 310 L310 96"/>
+        </g>
+        <g stroke="rgba(236,238,228,.22)" stroke-width="1">
+          <rect x="236" y="258" width="148" height="104" rx="7"/>
+          <rect x="76" y="126" width="124" height="52" rx="5"/>
+          <rect x="420" y="126" width="124" height="52" rx="5"/>
+          <rect x="76" y="442" width="124" height="52" rx="5"/>
+          <rect x="420" y="442" width="124" height="52" rx="5"/>
+          <rect x="248" y="70" width="124" height="46" rx="5"/>
+        </g>
+        <g fill="rgba(236,238,228,.42)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" letter-spacing="2.4">
+          <text x="92" y="157">DATE</text>
+          <text x="436" y="157">PRODUCT</text>
+          <text x="92" y="473">CUSTOMER</text>
+          <text x="436" y="473">SUPPLIER</text>
+          <text x="264" y="99">WAREHOUSE</text>
+        </g>
+        <g fill="rgba(201,226,101,.62)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="3.2">
+          <text x="252" y="292">FACT</text>
+        </g>
+        <g fill="rgba(236,238,228,.34)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9" letter-spacing="2">
+          <text x="252" y="312">ORDER LINE</text>
+          <text x="252" y="332">25,000 ROWS</text>
+        </g>
+        <g fill="rgba(201,226,101,.55)">
+          <circle cx="310" cy="310" r="2.6"/><circle cx="138" cy="168" r="2.2"/>
+          <circle cx="482" cy="168" r="2.2"/><circle cx="138" cy="452" r="2.2"/>
+          <circle cx="482" cy="452" r="2.2"/><circle cx="310" cy="96" r="2.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
     <div class="wrap">
       <div class="kicker" data-fade>Data analyst · BI analyst · Business analyst · Open to junior roles</div>
       <h1>
@@ -834,6 +882,12 @@
     onLeaveBack:()=>document.getElementById('hdr').classList.remove('solid')});
   gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:1.1}});
 
+  /* the hero diagram drifts as the page moves, and only as the page moves */
+  if(document.querySelector('.hero-art')){
+    gsap.to('.hero-art',{y:-120,ease:'none',
+      scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.4}});
+  }
+
   /* ---------- masked headings ---------- */
   gsap.utils.toArray('.mask>span').forEach(el=>{
     if(el.closest('.hero')) return;
@@ -988,6 +1042,7 @@
       shapes=[];
       for(let i=0;i<n;i++){
         shapes.push({x:Math.random()*W,y:Math.random()*H,d:0.18+Math.random()*0.82,
+          vx:(Math.random()-0.5)*0.16, vy:-(0.05+Math.random()*0.10),
           s:2.4+Math.random()*8,k:i%4,ph:Math.random()*Math.PI*2,
           sp:0.15+Math.random()*0.35,a:0.10+Math.random()*0.20,lime:Math.random()<0.35});
       }
@@ -998,6 +1053,7 @@
       const mx=(pointer.x-W/2)*0.02, my=(pointer.y-H/2)*0.02;
       for(let i=0;i<shapes.length;i++){
         const p=shapes[i];
+        p.x+=p.vx; p.y+=p.vy;
         const px=(((p.x+mx*p.d+Math.sin(t*p.sp+p.ph)*10)%W)+W)%W;
         const py=(((p.y+my*p.d-sy*p.d*0.45+Math.cos(t*p.sp*0.8+p.ph)*12)%H)+H)%H;
         const col=p.lime?'rgba(201,226,101,'+p.a.toFixed(2)+')':'rgba(236,238,228,'+(p.a*0.75).toFixed(2)+')';
