@@ -214,9 +214,9 @@
   }
   @media (prefers-reduced-motion: reduce){ .hero-art-in{animation:none} }
   html.reduced .hero-art-in{animation:none}
-  .kicker{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
-  .kicker:before{content:"";width:44px;height:1px;background:var(--lime)}
   h1{font-size:clamp(44px,7.2vw,96px);letter-spacing:-.045em}
+  .hero h1{margin-top:44px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .mask{display:block;overflow:hidden}
   .mask>span{display:block;will-change:transform}
   .lime{color:var(--lime)}
@@ -238,14 +238,9 @@
   .mq-run i{font-style:normal;font-size:9px;color:rgba(201,226,101,.45);line-height:1}
   @keyframes mqScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
   @keyframes mqIntroDrift{from{transform:scale(1.05)}to{transform:scale(1)}}
-  .mq-intro.is-out{opacity:0;transition:opacity .28s ease}
-  .mq-intro.is-out .mq-band{transition:transform .34s cubic-bezier(.66,0,.9,.16)}
-  .mq-intro.is-out .mq-a{transform:translate(-14vw,-52vh) rotate(-5deg)}
-  .mq-intro.is-out .mq-b{transform:translate(14vw,52vh) rotate(5deg)}
-  /* hidden, not faded: a faded start would become the value the page's own reveal animates to */
-  .hero.is-intro .kicker{visibility:hidden}
-  html.reduced .mq-intro{display:none}
-  @media (prefers-reduced-motion: reduce){ .mq-intro{display:none} }
+  /* the bands are permanent furniture: they never leave, and they keep drifting */
+  html.reduced .mq-track{animation:none}
+  @media (prefers-reduced-motion: reduce){ .mq-track{animation:none} }
   html[data-theme="light"] .mq-run span{color:rgba(20,26,20,.34)}
   html[data-theme="light"] .mq-band{border-color:rgba(20,26,20,.10);
     background:linear-gradient(90deg,rgba(20,26,20,.06),rgba(20,26,20,.015) 40%,rgba(20,26,20,.06))}
@@ -634,7 +629,7 @@
     <div class="mq-band mq-b"><div class="mq-track"></div></div>
   </div>
     <div class="wrap">
-      <div class="kicker" data-fade>Data analyst · BI analyst · Business analyst · Open to junior roles</div>
+      <p class="sr-only">SQL &middot; Python &middot; Power BI &middot; Excel &middot; SQL Server &middot; pandas &middot; matplotlib &middot; EDA &middot; Dashboards &middot; Star schema &middot; Quality checks &middot; Data cleaning &middot; Documented decisions</p>
       <h1>
         <span class="mask"><span data-line>I turn messy exports</span></span>
         <span class="mask"><span data-line>into <span class="lime">decisions</span></span></span>
@@ -969,7 +964,6 @@ window.addEventListener('scroll',t,{passive:true});window.addEventListener('load
     ['.navlinks a[href="#skills"]','المهارات'],
     ['.pill','تواصل معي<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 6 H2.6 M5.6 2.9 L2.3 6 L5.6 9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
     ['.scrollcue','انزل <i></i>'],
-    ['.kicker','محلل بيانات · محلل ذكاء أعمال · محلل أعمال · متاح لوظائف المبتدئين'],
     ['.hero h1 .mask>span',['أحوّل تصديرات فوضوية','إلى <span class="lime">قرارات</span>','يمكن الدفاع عنها.']],
     ['.hero .lede','بكالوريوس علوم حاسب &middot; <bdi>MUST</bdi> &middot; <bdi>2027</bdi>'],
     ['.cta a:nth-child(1)','استعرض الأعمال'],
@@ -1558,21 +1552,11 @@ window.addEventListener('scroll',t,{passive:true});window.addEventListener('load
 
 </script>
 <script>
-/* hero band intro: decorative only. Nothing here gates the page; the hero is already rendered. */
+/* hero bands: permanent furniture. They are part of the page, not an intro.
+   No session flag, no timer, no fade-out, no removal: they render once and drift for as long as the page is open. */
 (function(){
   var el=document.getElementById('mqIntro');
-  var hero=document.querySelector('.hero');
-  var kicker=document.querySelector('.hero .kicker');
-  if(!el||!hero||!kicker) return;
-
-  var reduce=false;
-  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('reduced'); }catch(e){}
-  var BANDHOLD=/(?:\?|&)bands=hold/.test(location.search);   /* screenshot/debug: hold the bands */
-  var seen=false; try{ seen=sessionStorage.getItem('ye-band-intro')==='1'; }catch(e){}
-  if(reduce||seen){ if(el.parentNode) el.parentNode.removeChild(el); return; }
-
-  /* the bands carry the two lists the LinkedIn banner uses: tools on one, work types on the other.
-     The hero's own meta line is a separate element and comes back when the bands leave. */
+  if(!el) return;
   var BANDS=[
     ['SQL','Python','Power BI','Excel','SQL Server','pandas','matplotlib'],
     ['EDA','Dashboards','Star schema','Quality checks','Data cleaning','Documented decisions']
@@ -1590,36 +1574,6 @@ window.addEventListener('scroll',t,{passive:true});window.addEventListener('load
       track.appendChild(r);
     }
   });
-
-  var done=false, timer=null, started=false;
-  function finish(){
-    if(done) return; done=true;
-    if(timer) clearTimeout(timer);
-    el.classList.add('is-out');
-    hero.classList.remove('is-intro');
-    kicker.style.opacity='';
-    try{ sessionStorage.setItem('ye-band-intro','1'); }catch(e){}
-    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },420);
-  }
-  function startBands(){
-    if(started||done) return; started=true;
-    hero.classList.add('is-intro');
-    if(!BANDHOLD) timer=setTimeout(finish,1350);
-    ['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(ev){
-      window.addEventListener(ev,finish,{passive:true,once:true});
-    });
-  }
-
-  /* if the page has its own opening screen, the bands wait for it to lift rather than play behind it */
-  var curtain=document.getElementById('curtain');
-  if(!curtain||getComputedStyle(curtain).display==='none'){ startBands(); }
-  else{
-    var mo=new MutationObserver(function(){
-      if(getComputedStyle(curtain).display==='none'){ mo.disconnect(); startBands(); }
-    });
-    mo.observe(curtain,{attributes:true,attributeFilter:['style','class']});
-    setTimeout(function(){ if(!started){ mo.disconnect(); startBands(); } },7000);
-  }
 })();
 </script>
 
