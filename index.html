@@ -358,6 +358,21 @@
   .tile:hover{border-color:rgba(201,226,101,.42);background:#16202f}
   .tile:hover img{filter:none;opacity:1}
   .tile.concept span{font-size:11.5px;color:var(--fg);line-height:1.3}
+  button.tile{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .tile[aria-pressed="true"]{border-color:var(--lime);background:rgba(201,226,101,.07)}
+  .tile[aria-pressed="true"] span{color:var(--fg)}
+  .tile:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+  .skillgroups.is-filtering .tile[aria-pressed="false"]{opacity:.36}
+  .skillresult{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+  .sr-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sr-label{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime-dim);font-weight:700}
+  .sr-links{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+  .sr-link{font-size:13.5px;color:var(--lime);font-weight:600}
+  .sr-link:hover{text-decoration:underline}
+  .sr-none{font-size:13.5px;color:var(--muted);margin:0}
+  .sr-clear{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;cursor:pointer;transition:color .25s,border-color .25s}
+  .sr-clear:hover{color:var(--fg);border-color:rgba(201,226,101,.42)}
   html[data-theme="light"] .tile{background:#fff}
   html[data-theme="light"] .tile:hover{background:#fbfbf4}
   @media(max-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile img{width:23px;height:23px}}
@@ -713,7 +728,7 @@
         <div class="job" data-fade>
           <div class="orgrow">
             <span class="orgmark"><img src="assets/logos/concentrix.png" alt="Concentrix" loading="lazy"></span>
-            <h4>English Customer Support Representative — Concentrix</h4>
+            <h4>English Customer Support Representative</h4>
           </div>
           <div class="meta">Aug 2026 – Sep 2026 · Smart Village, Giza · Amazon North America account</div>
           <p>English-language customer inquiries for Amazon's North American customers, in a high-volume queue where every case had to be resolved and closed.</p>
@@ -721,7 +736,7 @@
         <div class="job" data-fade>
           <div class="orgrow">
             <span class="orgmark"><img src="assets/logos/codveda.png?v=3" alt="Codveda Technologies" loading="lazy"></span>
-            <h4>Business Analytics Intern — Codveda Technologies</h4>
+            <h4>Business Analytics Intern</h4>
           </div>
           <div class="meta">Jun 2026 · two-week internship · online</div>
           <p>Business data analysis, reporting and visualisation: taking a brief, working the numbers and returning something a manager could read.</p>
@@ -729,7 +744,7 @@
         <div class="job" data-fade>
           <div class="orgrow">
             <span class="orgmark"><img src="assets/logos/cib.png" alt="Commercial International Bank" loading="lazy"></span>
-            <h4>CIB Summer Internship — Commercial International Bank</h4>
+            <h4>Summer Internship</h4>
           </div>
           <div class="meta">Summer 2025 · 3 weeks · online</div>
           <p>Business, data science and business communication track: banking workflows, data-driven decision scenarios, and presenting findings to a non-technical audience.</p>
@@ -775,56 +790,63 @@
         <div class="skillgroup">
           <h3 class="sg-title">Programming</h3>
           <div class="tiles">
-            <div class="tile"><img src="assets/logos/python.svg" alt="" loading="lazy" width="26" height="26"><span>Python</span></div>
-            <div class="tile"><img src="assets/logos/sql.svg" alt="" loading="lazy" width="26" height="26"><span>SQL</span></div>
-            <div class="tile"><img src="assets/logos/cplusplus.svg" alt="" loading="lazy" width="26" height="26"><span>C++</span></div>
+            <button type="button" class="tile" data-skill="python" aria-pressed="false"><img src="assets/logos/python.svg" alt="" loading="lazy" width="26" height="26"><span>Python</span></button>
+            <button type="button" class="tile" data-skill="sql" aria-pressed="false"><img src="assets/logos/sql.svg" alt="" loading="lazy" width="26" height="26"><span>SQL</span></button>
+            <button type="button" class="tile" data-skill="c" aria-pressed="false"><img src="assets/logos/cplusplus.svg" alt="" loading="lazy" width="26" height="26"><span>C++</span></button>
           </div>
         </div>
         <div class="skillgroup">
           <h3 class="sg-title">Data Analysis</h3>
           <div class="tiles">
-            <div class="tile"><img src="assets/logos/pandas.svg" alt="" loading="lazy" width="26" height="26"><span>Pandas</span></div>
-            <div class="tile"><img src="assets/logos/numpy.svg" alt="" loading="lazy" width="26" height="26"><span>NumPy</span></div>
-            <div class="tile"><img src="assets/logos/excel.svg" alt="" loading="lazy" width="26" height="26"><span>Excel</span></div>
-            <div class="tile concept"><span>Power Query</span></div>
-            <div class="tile concept"><span>Pivot Tables</span></div>
-            <div class="tile concept"><span>Web scraping</span></div>
+            <button type="button" class="tile" data-skill="pandas" aria-pressed="false"><img src="assets/logos/pandas.svg" alt="" loading="lazy" width="26" height="26"><span>Pandas</span></button>
+            <button type="button" class="tile" data-skill="numpy" aria-pressed="false"><img src="assets/logos/numpy.svg" alt="" loading="lazy" width="26" height="26"><span>NumPy</span></button>
+            <button type="button" class="tile" data-skill="excel" aria-pressed="false"><img src="assets/logos/excel.svg" alt="" loading="lazy" width="26" height="26"><span>Excel</span></button>
+            <button type="button" class="tile concept" data-skill="power-query" aria-pressed="false"><span>Power Query</span></button>
+            <button type="button" class="tile concept" data-skill="pivot-tables" aria-pressed="false"><span>Pivot Tables</span></button>
+            <button type="button" class="tile concept" data-skill="web-scraping" aria-pressed="false"><span>Web scraping</span></button>
           </div>
         </div>
         <div class="skillgroup">
           <h3 class="sg-title">Visualization</h3>
           <div class="tiles">
-            <div class="tile"><img src="assets/logos/powerbi.svg" alt="" loading="lazy" width="26" height="26"><span>Power BI</span></div>
-            <div class="tile"><img src="assets/logos/tableau.svg" alt="" loading="lazy" width="26" height="26"><span>Tableau</span></div>
-            <div class="tile"><img src="assets/logos/matplotlib.svg" alt="" loading="lazy" width="26" height="26"><span>Matplotlib</span></div>
-            <div class="tile"><img src="assets/logos/seaborn.svg" alt="" loading="lazy" width="26" height="26"><span>Seaborn</span></div>
+            <button type="button" class="tile" data-skill="power-bi" aria-pressed="false"><img src="assets/logos/powerbi.svg" alt="" loading="lazy" width="26" height="26"><span>Power BI</span></button>
+            <button type="button" class="tile" data-skill="tableau" aria-pressed="false"><img src="assets/logos/tableau.svg" alt="" loading="lazy" width="26" height="26"><span>Tableau</span></button>
+            <button type="button" class="tile" data-skill="matplotlib" aria-pressed="false"><img src="assets/logos/matplotlib.svg" alt="" loading="lazy" width="26" height="26"><span>Matplotlib</span></button>
+            <button type="button" class="tile" data-skill="seaborn" aria-pressed="false"><img src="assets/logos/seaborn.svg" alt="" loading="lazy" width="26" height="26"><span>Seaborn</span></button>
           </div>
         </div>
         <div class="skillgroup">
           <h3 class="sg-title">Machine Learning</h3>
           <div class="tiles">
-            <div class="tile"><img src="assets/logos/scikitlearn.svg" alt="" loading="lazy" width="26" height="26"><span>Scikit-learn</span></div>
-            <div class="tile concept"><span>Regression</span></div>
-            <div class="tile concept"><span>Classification</span></div>
-            <div class="tile concept"><span>Clustering</span></div>
+            <button type="button" class="tile" data-skill="scikit-learn" aria-pressed="false"><img src="assets/logos/scikitlearn.svg" alt="" loading="lazy" width="26" height="26"><span>Scikit-learn</span></button>
+            <button type="button" class="tile concept" data-skill="regression" aria-pressed="false"><span>Regression</span></button>
+            <button type="button" class="tile concept" data-skill="classification" aria-pressed="false"><span>Classification</span></button>
+            <button type="button" class="tile concept" data-skill="clustering" aria-pressed="false"><span>Clustering</span></button>
           </div>
         </div>
         <div class="skillgroup">
           <h3 class="sg-title">Databases</h3>
           <div class="tiles">
-            <div class="tile"><img src="assets/logos/sql.svg" alt="" loading="lazy" width="26" height="26"><span>SQL Server</span></div>
-            <div class="tile concept"><span>Data Warehousing<em>Star &middot; Snowflake schema</em></span></div>
+            <button type="button" class="tile" data-skill="sql-server" aria-pressed="false"><img src="assets/logos/sql.svg" alt="" loading="lazy" width="26" height="26"><span>SQL Server</span></button>
+            <button type="button" class="tile concept" data-skill="data-warehousing" aria-pressed="false"><span>Data Warehousing<em>Star &middot; Snowflake schema</em></span></button>
           </div>
         </div>
         <div class="skillgroup">
           <h3 class="sg-title">Tools</h3>
           <div class="tiles">
-            <div class="tile"><img src="assets/logos/git.svg" alt="" loading="lazy" width="26" height="26"><span>Git</span></div>
-            <div class="tile"><img src="assets/logos/github.svg" alt="" loading="lazy" width="26" height="26"><span>GitHub</span></div>
-            <div class="tile"><img src="assets/logos/jupyter.svg" alt="" loading="lazy" width="26" height="26"><span>Jupyter</span></div>
-            <div class="tile"><img src="assets/logos/vscode.svg" alt="" loading="lazy" width="26" height="26"><span>VS Code</span></div>
-            <div class="tile"><img src="assets/logos/colab.svg" alt="" loading="lazy" width="26" height="26"><span>Google Colab</span></div>
+            <button type="button" class="tile" data-skill="git" aria-pressed="false"><img src="assets/logos/git.svg" alt="" loading="lazy" width="26" height="26"><span>Git</span></button>
+            <button type="button" class="tile" data-skill="github" aria-pressed="false"><img src="assets/logos/github.svg" alt="" loading="lazy" width="26" height="26"><span>GitHub</span></button>
+            <button type="button" class="tile" data-skill="jupyter" aria-pressed="false"><img src="assets/logos/jupyter.svg" alt="" loading="lazy" width="26" height="26"><span>Jupyter</span></button>
+            <button type="button" class="tile" data-skill="vs-code" aria-pressed="false"><img src="assets/logos/vscode.svg" alt="" loading="lazy" width="26" height="26"><span>VS Code</span></button>
+            <button type="button" class="tile" data-skill="google-colab" aria-pressed="false"><img src="assets/logos/colab.svg" alt="" loading="lazy" width="26" height="26"><span>Google Colab</span></button>
           </div>
+        </div>
+      </div>
+      <div class="skillresult" id="skillresult" hidden>
+        <div class="sr-row">
+          <span class="sr-label" id="skillresult-label">Used in</span>
+          <div class="sr-links" id="skillresult-links" aria-live="polite"></div>
+          <button type="button" class="sr-clear" id="skillresult-clear">Clear</button>
         </div>
       </div>
     </div>
@@ -927,12 +949,24 @@
     ['.stack .proj:nth-child(4) .repolink','افتح المستودع ←'],
     ['.stack .proj:nth-child(4) .chip',['<bdi>SQL Server</bdi>','<bdi>ERD</bdi>','قيود']],
     ['#experience .sec-title .mask>span','الخبرة<span class="lime">.</span>'],
-    ['.job:nth-of-type(1) h4','تدريب صيفي في CIB — البنك التجاري الدولي'],
-    ['.job:nth-of-type(1) .meta','صيف 2025 · 3 أسابيع · أونلاين'],
-    ['.job:nth-of-type(1) p','مسار الأعمال وعلوم البيانات والتواصل: إجراءات العمل المصرفي، وسيناريوهات قرار مبنية على البيانات، وعرض النتائج على جمهور غير تقني.'],
-    ['.job:nth-of-type(2) h4','موقع المتحف المصري — نشاط طلابي في IEEE'],
-    ['.job:nth-of-type(2) .meta','مشروع واجهات أمامية'],
-    ['.job:nth-of-type(2) p','موقع متجاوب بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و <bdi>Bootstrap</bdi>، بتركيز على جودة الواجهة وسهولة الاستخدام.'],
+    ['#experience .job:nth-child(2) h4','ممثل دعم عملاء بالإنجليزية'],
+    ['#experience .job:nth-child(2) .meta','أغسطس 2026 – سبتمبر 2026 · سمارت فيلدج، الجيزة · حساب أمازون أمريكا الشمالية'],
+    ['#experience .job:nth-child(2) p','استفسارات عملاء أمازون في أمريكا الشمالية بالإنجليزية، داخل طابور كبير الحجم لازم كل حالة فيه تتحل وتتقفل.'],
+    ['#experience .job:nth-child(3) h4','متدرب تحليل أعمال'],
+    ['#experience .job:nth-child(3) .meta','يونيو 2026 · تدريب أسبوعين · أونلاين'],
+    ['#experience .job:nth-child(3) p','تحليل بيانات الأعمال والتقارير والتصور: استلام بريف، والاشتغال على الأرقام، وتسليم شيء يقدر المدير يقرأه.'],
+    ['#experience .job:nth-child(4) h4','تدريب صيفي'],
+    ['#experience .job:nth-child(4) .meta','صيف 2025 · 3 أسابيع · أونلاين'],
+    ['#experience .job:nth-child(4) p','مسار الأعمال وعلوم البيانات والتواصل: إجراءات العمل المصرفي، وسيناريوهات قرار مبنية على البيانات، وعرض النتائج على جمهور غير تقني.'],
+    ['#experience .job:nth-child(5) h4','موقع المتحف المصري — نشاط طلابي في IEEE'],
+    ['#experience .job:nth-child(5) .meta','مشروع واجهات أمامية'],
+    ['#experience .job:nth-child(5) p','موقع متجاوب بـ <bdi>HTML</bdi> و <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و <bdi>Bootstrap</bdi>، بتركيز على جودة الواجهة وسهولة الاستخدام.'],
+    ['#education .job:nth-child(1) h4','جامعة مصر للعلوم والتكنولوجيا (MUST)'],
+    ['#education .job:nth-child(1) .meta','بكالوريوس علوم الحاسب · متوقع 2027'],
+    ['#education .job:nth-child(1) p','المعدل التراكمي 3.37، من العشرة الأوائل على الدفعة.'],
+    ['#education .job:nth-child(2) h4','Instant Software Solutions'],
+    ['#education .job:nth-child(2) .meta','تدريب تحليل بيانات · 2026 - الآن'],
+    ['#education .job:nth-child(2) p','<bdi>Excel</bdi>، <bdi>Power Query</bdi>، داشبوردات، <bdi>SQL</bdi>، <bdi>Python</bdi> و <bdi>Power BI</bdi>.'],
     ['#skills .sec-title .mask>span','المهارات<span class="lime">.</span>'],
     ['.skillgroup:nth-child(1) .sg-title','البرمجة'],
     ['.skillgroup:nth-child(2) .sg-title','تحليل البيانات'],
@@ -964,6 +998,7 @@
       });
     });
     langBtn.textContent = lang==='ar' ? 'EN' : 'ع';
+    if(window.__skillsRefresh) window.__skillsRefresh();
     langBtn.setAttribute('aria-label', lang==='ar' ? 'Switch to English' : 'التبديل إلى العربية');
     try{ localStorage.setItem('ye-lang',lang); }catch(e){}
     if(window.ScrollTrigger) ScrollTrigger.refresh();
@@ -1383,6 +1418,76 @@
   window.addEventListener('resize',()=>ScrollTrigger.refresh());
   window.addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+  /* ---------- skills: pick a skill, see the projects that used it ---------- */
+  (function skills(){
+    var grid=document.querySelector('.skillgroups');
+    var panel=document.getElementById('skillresult');
+    var links=document.getElementById('skillresult-links');
+    var label=document.getElementById('skillresult-label');
+    var clearBtn=document.getElementById('skillresult-clear');
+    if(!grid||!panel||!links) return;
+
+    var PROJECTS={
+      'supply-chain':{en:'Supply Chain Performance & Fulfilment',ar:'أداء سلسلة التوريد والتنفيذ',href:'work/supply-chain.html'},
+      'carrefour':{en:'Carrefour Retail Sales',ar:'مبيعات كارفور',href:'https://github.com/Uosiphsayed/carrefour-retail-analysis',ext:1},
+      'superstore':{en:'Superstore Profitability',ar:'ربحية سوبرستور',href:'https://github.com/Uosiphsayed/superstore-profitability',ext:1},
+      'sql':{en:'Hospital & Company Schemas',ar:'مخططات مستشفى وشركة',href:'https://github.com/Uosiphsayed/sql-practice',ext:1}
+    };
+    var USES={
+      'python':['carrefour','superstore'],
+      'sql':['supply-chain','sql'],
+      'sql-server':['supply-chain','sql'],
+      'pandas':['carrefour','superstore'],
+      'excel':['supply-chain','superstore'],
+      'pivot-tables':['supply-chain','superstore'],
+      'matplotlib':['carrefour'],
+      'data-warehousing':['supply-chain','sql']
+    };
+    var active=null;
+    function t(en,ar){ return document.documentElement.getAttribute('lang')==='ar' ? ar : en; }
+
+    function render(){
+      grid.querySelectorAll('.tile[data-skill]').forEach(function(el){
+        el.setAttribute('aria-pressed', el.dataset.skill===active ? 'true' : 'false');
+      });
+      grid.classList.toggle('is-filtering', !!active);
+      if(!active){ panel.hidden=true; links.innerHTML=''; return; }
+      label.textContent=t('Used in','مستخدم في');
+      clearBtn.textContent=t('Clear','مسح');
+      links.innerHTML='';
+      var ids=USES[active]||[];
+      if(!ids.length){
+        var p=document.createElement('p');
+        p.className='sr-none';
+        p.textContent=t('Coursework and training only so far. No published project on this site yet.',
+                       'مقررات وتدريب حتى الآن — لا يوجد مشروع منشور على الموقع بعد.');
+        links.appendChild(p);
+      }else{
+        ids.forEach(function(id){
+          var pr=PROJECTS[id]; if(!pr) return;
+          var a=document.createElement('a');
+          a.className='sr-link'; a.href=pr.href;
+          a.textContent=t(pr.en,pr.ar);
+          if(pr.ext){ a.target='_blank'; a.rel='noopener'; }
+          links.appendChild(a);
+        });
+      }
+      panel.hidden=false;
+    }
+    window.__skillsRefresh=render;
+
+    grid.addEventListener('click',function(e){
+      var tile=e.target.closest('.tile[data-skill]');
+      if(!tile) return;
+      active = (active===tile.dataset.skill) ? null : tile.dataset.skill;
+      render();
+    });
+    clearBtn.addEventListener('click',function(){ active=null; render(); });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&active){ active=null; render(); }
+    });
+  })();
+
 </script>
 </body>
 </html>
