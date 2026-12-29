@@ -253,7 +253,7 @@
   /* ---------- work strip ---------- */
   .strip{--cw:min(900px,92vw);position:relative}
   .strip-pin{position:relative}
-  .strip-pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:78px 0 18px;box-sizing:border-box}
+  .strip-pin-inner{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:70px 0 12px;box-sizing:border-box}
   .strip-vp{overflow:hidden;padding:10px 0 4px}
   .strip-vp:focus-visible{outline:1px solid var(--lime-dim);outline-offset:6px;border-radius:24px}
   .strip-track{display:flex;gap:26px;align-items:stretch;width:max-content;will-change:transform;
@@ -262,7 +262,7 @@
   .strip-track .proj{flex:0 0 var(--cw);width:var(--cw);position:static;
     opacity:.32;transition:opacity .6s var(--ease)}
   .strip-track .proj.is-active{opacity:1}
-  .strip-ui{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+  .strip-ui{display:flex;align-items:center;gap:16px;margin:18px auto 0;max-width:var(--cw);flex-wrap:wrap}
   .strip-count{font-size:13px;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
   .strip-count b{color:var(--fg);font-weight:600}
   .strip-hint{font-size:12.5px;color:var(--muted);opacity:.75}
@@ -273,6 +273,14 @@
   .sbtn:hover:not(:disabled){border-color:var(--lime);color:var(--lime)}
   .sbtn:disabled{opacity:.25;cursor:default}
   @media(max-width:640px){.strip-hint{display:none}}
+  @media(max-height:800px){
+    .strip-pin-inner{padding:64px 0 10px}
+    .proj .body{padding:22px 26px}
+    .proj h3{font-size:clamp(20px,2.1vw,26px);margin:10px 0 12px}
+    .proj p{font-size:14px;margin:0 0 16px}
+    .proj .metrics{margin:0 0 16px}
+    .strip-ui{margin-top:12px}
+  }
   [dir="rtl"] .strip-track{direction:ltr}
   [dir="rtl"] .strip-track .proj{direction:rtl}
   @media (prefers-reduced-motion: reduce){.strip-track .proj{opacity:1}
@@ -584,7 +592,7 @@
             </div>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Star schema</span><span class="chip">SQL</span><span class="chip">Pivot dashboard</span></div>
           </div>
-          <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy" style="object-position:24% 0%"></div>
+          <div class="shot"><img src="assets/supply-chain.png" alt="Supply chain KPI dashboard" loading="lazy" style="object-position:0% 50%"></div>
         </article>
 
         <article class="proj" data-card>
@@ -596,7 +604,7 @@
             <a class="repolink" href="https://github.com/Uosiphsayed/carrefour-retail-analysis" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data cleaning</span></div>
           </div>
-          <div class="shot"><img src="assets/carrefour.png" alt="Carrefour revenue and units by category chart" loading="lazy" style="object-position:50% 30%"></div>
+          <div class="shot"><img src="assets/carrefour.png" alt="Carrefour revenue and units by category chart" loading="lazy" style="object-position:0% 50%"></div>
         </article>
 
         <article class="proj" data-card>
@@ -608,7 +616,7 @@
             <a class="repolink" href="https://github.com/Uosiphsayed/superstore-profitability" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">Python</span></div>
           </div>
-          <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy" style="object-position:40% 20%"></div>
+          <div class="shot"><img src="assets/superstore.png" alt="Superstore profitability dashboard" loading="lazy" style="object-position:0% 50%"></div>
         </article>
 
         <article class="proj" data-card>
@@ -620,7 +628,7 @@
             <a class="repolink" href="https://github.com/Uosiphsayed/sql-practice" target="_blank" rel="noopener">View the repo ←</a>
             <div class="chips"><span class="chip">SQL Server</span><span class="chip">ERD</span><span class="chip">Constraints</span></div>
           </div>
-          <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy" style="object-position:50% 50%"></div>
+          <div class="shot"><img src="assets/sql.png" alt="Entity relationship diagram" loading="lazy" style="object-position:32% 50%"></div>
         </article>
           </div>
         </div>
